@@ -57,3 +57,5 @@ The theorem is due to Per Lindström, “On Extensions of Elementary Logic,” *
 The project owner specified the mathematical goals and acceptance criteria. OpenAI Codex wrote most of the Lean implementation and documentation and ran the builds and audits. Earlier literature exploration and proof planning also used AI assistance. The checked results are supported by Lean’s kernel and the recorded axiom audit.
 
 The repository is licensed under the [Apache License, Version 2.0](LICENSE).
+
+The [Organon candidate record](github-search.lindstrom-lean4.jsonl) identifies the checked first-theorem snapshot and its Lean declarations.
