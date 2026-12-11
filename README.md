@@ -1,60 +1,41 @@
-# Lindström 第一定理 · Lean 4
+# Lindström’s First Theorem in Lean 4
 
-本库证明任意 Mathlib 一阶语言上的 Lindström 第一定理，包含独立的纯关系版本。对每个抽象句子，结论给出同一语言的 Mathlib 一阶句子，在指定载体 universe 中的**所有非空结构**上具有相同真值。关系的元数可以为零，语言符号的集合可以不可数。
+[中文说明](README.zh-CN.md) · [Proof and dependency graph](PROOF.md) · [References](REFERENCES.md)
 
-| 定理 | 除共同正则性与 FO 嵌入之外的假设 | 结论 |
-| --- | --- | --- |
-| `Lindstrom.Native.lindstrom_of_countable_compactness` | 语义有限出现、可数紧致性、句子级 LS | 一般语言上的 `A.LE_FO` |
-| `Lindstrom.Native.lindstrom_first_theorem` | 全紧致性、句子级 LS | 一般语言上的 `A.LE_FO` |
-| `Lindstrom.Native.lindstrom_sentence` | 同上一行 | 对原语言 L 的任意非空 Mathlib 结构量化 |
-| `Lindstrom.lindstrom_of_countable_compactness` | 语义有限出现、可数紧致性、句子级 LS | `A.LE_FO` |
-| `Lindstrom.lindstrom_first_theorem` | 全紧致性、句子级 LS | `A.LE_FO` |
-| `Lindstrom.lindstrom_sentence` | 同上一行 | 直接对 `M : Type w`、`[Nonempty M]`、`[(lang R).Structure M]` 量化 |
+This repository formalizes Lindström’s first theorem in Lean 4 and Mathlib. It includes a version for arbitrary Mathlib first-order languages, together with a separate proof for purely relational vocabularies.
 
-共同正则性包括结构同构不变性、沿逐元数单射翻译句子并与 reduct 相容、否定与合取封闭，以及对非空一元谓词论域的相对化。原生混合语言的相对化使用新谓词，且要求其论域在原语言的函数解释下封闭，含零元函数。双射重命名是单射翻译的特例。将结论与假设 `A.FO_LE` 合并，即得双向表达力等价。
+## What the theorem says
 
-## 双向刻画
+Let `A` be an abstract logic that extends first-order logic. Assume invariance under isomorphism, compatibility with vocabulary embeddings and reducts, closure under negation and conjunction, and unary relativization. If `A` is compact and every satisfiable `A`-sentence has a countable model, then for every language `L` and every `A`-sentence `φ` over `L`, there is a Mathlib first-order sentence `ψ : L.Sentence` such that
 
-`Lindstrom.Native.lindstrom_iff_compactness` 将原生 B 版写成双向定理。对满足共同正则性并扩张 FO 的逻辑，全紧致性与句子级 LS 同时成立，当且仅当它与 FO 表达力相同。`lindstrom_iff_countable_compactness` 给出 A 版的双向形式，左侧同时要求语义有限出现。两个双向定理取载体 universe 为 `max u v w`，因为反向使用了该层级的 FO 实例。
+```text
+M ⊨ₐ φ  ↔  M ⊨FO ψ
+```
 
-`Logic.le_fo_iff_elementarily_invariant` 给出另一个判别条件。在全紧致、对否定和合取封闭且包含 FO 的抽象逻辑中，一阶可定义性等价于对一阶初等等价不变。它与正向主定理使用同一个 `LE_FO`。
+for every nonempty `L`-structure `M` in the specified carrier universe. The same `ψ` works for finite, countably infinite, and uncountable models in that universe. The hypothesis that `A` extends first-order logic gives the converse direction of expressiveness.
 
-## 可数理论的 Löwenheim–Skolem 性质
+| Lean declaration | Statement |
+| --- | --- |
+| [`Lindstrom.Native.lindstrom_first_theorem`](Lindstrom/NativeMain.lean) | Compactness and the sentence-level countable model property imply `A.LE_FO` for arbitrary Mathlib languages. |
+| [`Lindstrom.Native.lindstrom_sentence`](Lindstrom/NativeMain.lean) | The same result with explicit quantification over Mathlib structures. |
+| [`Lindstrom.lindstrom_first_theorem`](Lindstrom/Main.lean) | An independent relational version, including nullary relation symbols. |
+| [`Lindstrom.Native.lindstrom_of_countable_compactness`](Lindstrom/NativeMain.lean) | Countable compactness suffices when finite semantic occurrence is given directly. |
+| [`Lindstrom.Native.lindstrom_iff_compactness`](Lindstrom/Characterization.lean) | A two-way characterization for regular extensions of first-order logic, in the carrier universe of the Mathlib first-order instance. |
 
-`Lindstrom.Native.fo_countable_agreement` 给定一个模型与一个可数句子族，构造可数模型并保持指定句子的两种真值。词汇可以不可数。对可数 FO 理论，`fo_theory_countable_model` 接受 Mathlib 的 `IsSatisfiable`，`fo_finitely_satisfiable_countable_model` 接受 `IsFinitelySatisfiable`，均返回可数的 Mathlib 捆绑模型。
+## Scope and relation to the classical theorem
 
-原生 Lindström 的 A 版前提下，句子级 LS 等价于可数理论级 LS。B 版的全紧致性提供所需的有限出现和可数紧致性。`fo_unrestricted_countable_theory_fails` 则给出一个可满足的不可数 FO 理论，所有模型都不可数。
+- The abstract syntax and satisfaction relation are independent fields. The assumptions are stated as separate propositions, and the project verifies a concrete Mathlib first-order logic instance.
+- Full compactness yields finite **semantic support**. The proof keeps the original abstract sentence in its own language and uses the finite reduct only to compare models.
+- The countable model property applies to one satisfiable sentence at a time. In the native formulation, relativization uses a fresh unary predicate whose domain is nonempty and closed under the original functions, including constants.
+- The main theorem is universe-polymorphic in symbol, abstract sentence, and carrier universes. Each instance quantifies over all nonempty structures in its carrier universe. The Mathlib first-order instance uses a carrier universe at least as large as the symbol universes. See [the detailed scope](STATUS.md).
+- The first theorem is complete. Work toward the second theorem includes projective finiteness and a computable reduction with an explicit finite-validity hypothesis. The first-order finite-model encoding of halting remains open in this repository.
 
-## 有限步 EF 游戏与有限结构刻画句
+## Build and check
 
-`EF.wins_iff_profile` 把 Duplicator 的有限步获胜条件与递归语义类型相等联系起来。`EF.ResponsePlan` 给出包含应答与余下策略的数据类型。`EF.spoils_iff_not_wins` 刻画 Spoiler 获胜。在有限纯关系词汇中，`EF.wins_iff_rank_agreement` 将获胜条件等价为对相应量词秩的 FO 公式一致。
-
-有 m 个元素的结构在 m+1 轮获胜时，对手与它同构，对手的载体允许任意基数。`EF.finite_structure_sentence` 在有限纯关系词汇中给出刻画该同构类的 FO 句子，量词秩至多 m+1。`EF.empty_structure_sentence_exact_rank` 证明空词汇中的最优秩正好是 m+1。
-
-### 含函数的有限词汇
-
-`GraphSymbol.native_finite_structure_sentence` 将同构刻画句推广到任意有限 Mathlib 词汇。对 m 元非空结构，输出原语言中量词秩至多 m+1 的句子。测试模型是同一词汇上的任意非空结构。该证明使用函数图同构与原结构同构的对应，以及保持量词秩的图公式解码。
-
-`GraphSymbol.graph_wins_iff_decoded_rank_agreement` 的原生公式范围是图公式的解码像。允许任意嵌套项时，`NativeRankZero.infinitely_many_rankZeroTypes` 给出反例。即使词汇只有一个常元与一个一元函数，有限结构的原生零量词秩类型也有无限多个。
-
-### 量词秩与项深度的联合界
-
-固定有限原生词汇、可用变量数、最大项深度 d 和最大量词秩 n 后，`NativeProfile.profile_finite` 证明候选类型有限，`finite_bounded_theories` 证明实际由非空结构实现的有界句子理论也有限。`NativeProfile.characteristic_bounds` 给出仍满足两个界的特征公式，而 `profile_eq_iff_bounded_agreement` 把等类型精确刻画为对该片段全部公式真值一致。对所有 d、n 的等类型恰好是一阶初等等价。
-
-项深度从变量的零开始。每次函数应用增加一层，个体常元的深度为一。量词只影响量词秩。纯关系类型与原生联合界类型共用同一套递归构造。
-
-### 用生成元减少量词
-
-若有限结构由 k 个元素生成，`NativeProfile.finite_generated_structure_sentence` 给出量词秩至多 k+1 的同构刻画句。接口接受 Mathlib 的子结构闭包条件。若每个元素都有深度至多 d 的生成项，`generated_structure_sentence` 还保证刻画句的项深度至多 d+1。
-
-当有限非空结构由常元生成时，量词秩一已经足够。量词秩零的句子沿原生语言嵌入保持真值，所以无法区分有限结构与它的一点真扩张。`NativeRankZero.chain_isomorphism_sentence_rank_one` 将两条结论应用到有限链，得到最优量词秩一。
-
-## 构建与审计
-
-安装 elan、Git，进入包含本文件的目录。工具链固定为 Lean **4.36.0**，Mathlib 固定为 **fc4f59e577feb1a4956671bc04ac18aaaf8cd842**。Lake 读取随附的 manifest 获取依赖。首次构建可以先获取本库用到的 Mathlib 二进制缓存。
+The toolchain is **Lean 4.36.0**. Mathlib is pinned to commit [`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`](https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842), and `lake-manifest.json` records the dependency revisions.
 
 ```sh
-lake exe cache get Mathlib.ModelTheory.Skolem Mathlib.ModelTheory.Satisfiability Mathlib.ModelTheory.PartialEquiv Mathlib.ModelTheory.ElementaryMaps Mathlib.ModelTheory.Semantics Mathlib.ModelTheory.Complexity Mathlib.Data.Fintype.Powerset Mathlib.Data.Set.Finite.Range
+lake exe cache get
 lake build
 lake env lean Lindstrom/Audit.lean
 ```
@@ -64,25 +45,15 @@ import Lindstrom
 
 #check @Lindstrom.Native.lindstrom_sentence
 #print axioms Lindstrom.Native.lindstrom_first_theorem
+#print axioms Lindstrom.lindstrom_first_theorem
 ```
 
-编译结果、公理列表和主定理的展开签名见 [构建记录](verification/build.txt) 与 [审计记录](verification/axioms.txt)。[证明与依赖图](PROOF.md) 解释内部编码。[状态与范围](STATUS.md) 记录原生主定理、纯关系主定理和各辅助版本的范围。[参考资料](REFERENCES.md) 列出所用文献版本。
+The checked snapshot built 2,320 jobs in a fresh project directory. Its 179 audited declarations depend only on `propext`, `Classical.choice`, and `Quot.sound`. [Build output](verification/build.txt) · [Axiom audit](verification/axioms.txt) · [Toolchain and dependency versions](verification/versions.txt)
 
-## 个体常元与函数
+## Sources and development disclosure
 
-`Native.Logic` 的抽象句子族直接索引于 Mathlib `Language`。主定理接受 `φ : A.Sentence L`，覆盖任意多个个体常元以及任意有限元数函数。`ParameterLogic.lindstrom_with_constants` 还保留了独立的有限参数句法接口，`GraphSymbol.lindstrom_on_graphs` 给出图解释推论，双向 FO 翻译均已验证。
+The theorem is due to Per Lindström, “On Extensions of Elementary Logic,” *Theoria* 35(1), 1–11 (1969). The formalization also draws on the Open Logic Project’s *Model Theory* and van Benthem, ten Cate, and Väänänen’s work on Lindström theorems for fragments. [Original paper](https://doi.org/10.1111/j.1755-2567.1969.tb00356.x) · [Proof sources](REFERENCES.md)
 
-## Universe 与结构
+The project owner specified the mathematical goals and acceptance criteria. OpenAI Codex wrote most of the Lean implementation and documentation and ran the builds and audits. Earlier literature exploration and proof planning also used AI assistance. The checked results are supported by Lean’s kernel and the recorded axiom audit.
 
-`AbstractLogic.{u,w,s}` 的两个字段是句子族与满足关系。关系符号属于 `Type u`，元数属于 ℕ，抽象句子属于 `Type s`，模型载体属于 `Type w`。`World` 包含非空性见证。每个 Mathlib 的非空纯关系结构都能由 `World.pack` 包装；`World.realize_pack` 证明包装保持 FO 真值。紧致性与 LS 的输入模型、输出模型都在同一载体 universe 中。
-
-主定理按这些 universe 参数成立。在载体取 `Type (max u w)` 时，本库为任意词汇证明 FO 实例的全部前提。这个约定使 Mathlib 紧致性给出的模型可以提升到目标 universe，并允许任意大的载体层级。每次实例化的 FO 见证同时适用于该层级的所有非空模型；跨多个抽象满足关系实例使用同一个见证属于额外的一致性问题。
-
-`Native.Logic.{u,v,w,s}` 分别用 `u` 和 `v` 表示函数、关系符号的 universe，用 `w` 和 `s` 表示模型载体和抽象句子的 universe。内部编码仅增加低 universe 的标签符号，两份原语言符号保留原层级。主定理在这四个参数上多态。FO 实例在载体取 `Type (max u v w)` 时满足各项假设。
-
-
-
-
-
-
-
+The repository is licensed under the [Apache License, Version 2.0](LICENSE).

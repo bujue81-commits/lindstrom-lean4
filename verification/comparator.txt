@@ -1,0 +1,7 @@
+true
+some "f(c) = f(f(c))"
+true
+some (3, 0)
+some 1
+some 1
+some (0, 0)

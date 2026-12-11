@@ -10,27 +10,28 @@ universe u w
 variable {R : Vocabulary.{u}} (V U : World.{u,w} R)
 
 namespace Witness
-abbrev Carrier := V.Carrier ⊕ U.Carrier ⊕ (V.Carrier → U.Carrier → Prop)
-abbrev left (a : V.Carrier) : Carrier V U := .inl a
-abbrev right (b : U.Carrier) : Carrier V U := .inr (.inl b)
-abbrev code (g : V.Carrier → U.Carrier → Prop) : Carrier V U := .inr (.inr g)
+abbrev Carrier (d : ℕ) := V.Carrier ⊕ U.Carrier ⊕ (V.Carrier → U.Carrier → Prop) ⊕ Fin (d+1)
+abbrev left {d} (a : V.Carrier) : Carrier V U d := .inl a
+abbrev right {d} (b : U.Carrier) : Carrier V U d := .inr (.inl b)
+abbrev code {d} (g : V.Carrier → U.Carrier → Prop) : Carrier V U d := .inr (.inr (.inl g))
+abbrev index {d} (k : Fin (d+1)) : Carrier V U d := .inr (.inr (.inr k))
 
-noncomputable def projL : Carrier V U → V.Carrier
+noncomputable def projL {d} : Carrier V U d → V.Carrier
   | .inl a => a
   | .inr _ => Classical.arbitrary _
-noncomputable def projR : Carrier V U → U.Carrier
+noncomputable def projR {d} : Carrier V U d → U.Carrier
   | .inr (.inl b) => b
   | _ => Classical.arbitrary _
 
-def graph (p x y : Carrier V U) := ∃ g a b,
+def graph {d} (p x y : Carrier V U d) := ∃ g a b,
   p = code V U g ∧ x = left V U a ∧ y = right V U b ∧ g a b
 
-theorem graph_code (g : V.Carrier → U.Carrier → Prop) (x y : Carrier V U) :
+theorem graph_code {d} (g : V.Carrier → U.Carrier → Prop) (x y : Carrier V U d) :
     graph V U (code V U g) x y ↔ ∃ a b, x = left V U a ∧ y = right V U b ∧ g a b := by
   simp [graph,code]
 
 noncomputable def world (F : Finset (RelSymbol R)) (d : ℕ) : World (Aux R) where
-  Carrier := Carrier V U
+  Carrier := Carrier V U d
   inhabited := inferInstance
   rel := fun {_} sym xs => match sym with
     | .copy false r => V.rel r (projL V U ∘ xs)
@@ -82,7 +83,7 @@ theorem stepAt {k} (lt : k < d) : StepAt W F k (k+1 : ℕ) := by
   let U' := U.reduct (includeRel F)
   have lvl : @AtLevel (lang (Subvocab F)) V'.Carrier U'.Carrier V'.structureOn U'.structureOn d k g := hg
   have iso := level_good lvl
-  have edge_iff (q : V.Carrier → U.Carrier → Prop) (x y : Carrier V U) :
+  have edge_iff (q : V.Carrier → U.Carrier → Prop) (x y : Carrier V U d) :
       linked W (code V U q) x y ↔ ∃ a b, x = left V U a ∧ y = right V U b ∧ q a b :=
     graph_code V U q x y
   have extendEdge {q : V.Carrier → U.Carrier → Prop} (inc : ∀ a b, g a b → q a b) :

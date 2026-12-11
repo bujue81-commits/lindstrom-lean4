@@ -67,16 +67,20 @@ theorem eval_step (W : World (Aux R)) (F : Finset (RelSymbol R)) (i j : Option �
   simp only [step, Clause.all, Clause.imp, Clause.conj, eval_good, eval_extend]
   rfl
 
-/-- Reinterpret the reserved predicate as the union of all actual levels. -/
-def activate (W : World (Aux R)) : World (Aux R) where
+/-- Reinterpret the reserved active predicate, leaving the two side structures unchanged. -/
+def markActive (W : World (Aux R)) (P : W.Carrier → Prop) : World (Aux R) where
   Carrier := W.Carrier
   inhabited := W.inhabited
   rel := fun {_} r xs => match r with
-    | .level none => ∃ k : ℕ, marked W (.level (some k)) (xs 0)
+    | .level none => P (xs 0)
     | .level (some k) => W.rel (.level (some k)) xs
     | .domain s => W.rel (.domain s) xs
     | .copy s r => W.rel (.copy s r) xs
     | .graph => W.rel .graph xs
+
+/-- Reinterpret the reserved predicate as the union of all actual levels. -/
+def activate (W : World (Aux R)) : World (Aux R) :=
+  markActive W (fun p => ∃ k : ℕ, marked W (.level (some k)) p)
 
 theorem activate_step {W : World (Aux R)} {F : Finset (RelSymbol R)}
     (h : ∀ k : ℕ, StepAt W F k (k+1 : ℕ)) : StepAt (activate W) F none none := by

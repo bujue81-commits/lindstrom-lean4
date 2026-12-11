@@ -11,6 +11,17 @@
 
 原生一般语言的常元和函数推广已闭合。有限参数接口仍按有限元组索引。各定理的语义覆盖指定载体 universe 的全部非空结构。
 
+## 第二定理
+
+| 模块 | 已通过 Lean 编译的结果 |
+| --- | --- |
+| RankedEncoding、RankedModels | 单句层编码正确性，任意正有限大小的索引见证，无限索引产生双向扩张系统 |
+| ProjectiveFiniteness | 从非 FO 可定义性得到投影有限性，使用有限语义支撑与句子级 LS |
+| FiniteValidity | 受限 FO 翻译及语义、任意有限模型的投影扩张、有限有效性与受限语义后承的等价 |
+| EffectiveReduction | Mathlib `REPred` 下的可计算归约、显式接受有限有效性障碍的 FO 上界、原始递归的有界停机检查器及其正确性、从停机编码正确性得到该障碍的传递引理 |
+
+核心未证明的依赖是 Trakhtenbrot 路线中的固定关系词汇停机编码。需构造 `input : ℕ → (lang T).Sentence`，使停机当且仅当对应句存在有限反模型，再验证受限输入译码的可计算性。投影有限性允许任意关系符号 universe、载体 universe 和抽象句子 universe，元数可为零。有效结果按给定纯关系词汇陈述，要求从自然数到扩张词汇中抽象句子的编码呈示为满射，并假设有效的布尔运算与指定 FO 输入翻译。三变量片段与混合函数语言的第二定理均留作后续。
+
 ## 模块与验证
 
 下表中的 Lean 声明均已通过编译。证明依赖图、为何可在包含所有基数的语义目标中使用可数结构，以及两侧论域非空的处理，见 [证明说明](PROOF.md)。
@@ -38,6 +49,8 @@
 | NativeFiniteModels、NativeRankZero | 函数图同构与原生同构、保持量词秩的解码、混合词汇有限结构刻画句、零秩无限类型反例 | 区分函数图的有限秩方法与原生的任意嵌套项 |
 | TermDepth、NativeProfiles | 固定项深度时的项有限性、联合有界语义类型、保持两项界的特征公式、实际有界理论的有限性和初等等价判别 | 原生函数词汇的有限型基础 |
 | GeneratedStructure、GeneratedRank | 由生成元数量与项深度控制刻画句，Mathlib 生成闭包接口，秩零不能刻画有限非空结构，常元生成链的秩一最优性 | 将有限结构的量词秩界从载体大小改为生成元数量 |
+| GeneratorRankSharpness | 二循环族的最少生成元数，秩至多 k 的原生公式保持，最优秩 k+1 且项深度至多二的刻画句 | 固定的一元函数词汇，覆盖任意深度的项 |
+| ExecutableAtoms、FiniteCompare、FiniteCompareExamples | 可执行的项、原子和应答枚举，有限模型比较的充要正确性，实际输出 Mathlib 区分句 | 原生有限模型，允许函数、常元、零元关系和空载体 |
 
 **FO 实例。** 全紧致性和有限出现性在纯关系载体 universe 为 `max u w`、原生载体 universe 为 `max u v w` 时成立。为处理句子级 LS，先将支撑以外的同元数符号映到一个备用符号，得到可数词汇中的 FO 句子。对有限模型直接返回原模型，对无限模型调用 Mathlib 的向下 LS 定理。将小模型沿符号映射取 reduct 得到原语言的可数非空模型。所用符号映射允许合并未使用的符号，调用的是已经证明的 FO 翻译相容性。Audit 中另有一项实例检查，把 FO 的所有前提直接传给 B 版主定理。
 
@@ -45,7 +58,9 @@
 
 工具链锁在 `lean-toolchain`，Mathlib 与传递依赖锁在 `lake-manifest.json`。开发时复用了本机现有的 Mathlib 缓存。另在独立工作目录按 manifest 的提交检出各依赖，使用 Mathlib 二进制缓存，并从空的本项目构建目录重新编译。压缩包只包含本库源码、配置、说明和验证输出。
 
-实际命令为 `lake build` 和 `lake env lean Lindstrom/Audit.lean`。详见 [完整构建输出](verification/build.txt) 与 [公理审计原始输出](verification/axioms.txt)。主定理的传递公理集合为 `propext`、`Classical.choice`、`Quot.sound`。纯关系和原生混合语言的 A、B 两版均已闭合。
+实际运行了 `lake build` 和 `lake env lean Lindstrom/Audit.lean`。干净构建通过 2,320 项任务。179 条声明的审计只出现 `propext`、`Classical.choice`、`Quot.sound`。纯关系和原生混合语言的第一定理 A、B 两版均已闭合。第二定理的新增声明也纳入本次审计。[完整构建输出](verification/build.txt) · [公理审计原始输出](verification/axioms.txt)
+
+
 
 
 

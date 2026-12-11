@@ -250,3 +250,108 @@ NativeRankZero.chain_isomorphism_sentence_rank_one : ∀ (m : ℕ),
 'Lindstrom.NativeRankZero.chain_isomorphism_sentence_rank_one' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+@GeneratorRankSharpness.generator_count_lower_bound : ∀ {k l : ℕ} (xs : Fin l → GeneratorRankSharpness.Cycles k),
+  (FirstOrder.Language.Substructure.closure GeneratorRankSharpness.vocabulary).toFun (Set.range xs) = ⊤ → k ≤ l
+GeneratorRankSharpness.cycles_isolating_sentence_exact_rank : ∀ (k : ℕ),
+  ∃ φ,
+    quantifierRank φ = k + 1 ∧
+      formulaTermDepth φ ≤ 2 ∧
+        ∀ (N : Type) [inst : GeneratorRankSharpness.vocabulary.Structure N],
+          N ⊨ φ ↔ Nonempty (GeneratorRankSharpness.vocabulary.Equiv (GeneratorRankSharpness.Cycles k) N)
+'Lindstrom.GeneratorRankSharpness.finite_vocabulary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.GeneratorRankSharpness.realize_index' depends on axioms: [propext]
+'Lindstrom.GeneratorRankSharpness.realize_label' depends on axioms: [propext]
+'Lindstrom.GeneratorRankSharpness.preserve_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.GeneratorRankSharpness.cycles_agree_at_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.GeneratorRankSharpness.standard_generators_name_cycles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.GeneratorRankSharpness.standard_generators_generate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.GeneratorRankSharpness.generator_count_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.GeneratorRankSharpness.cycles_rank_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.GeneratorRankSharpness.cycles_isolating_sentence_exact_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteCompare.compareSentence : {L : FirstOrder.Language} →
+  {M : Type u_1} →
+    {N : Type u_2} →
+      [inst : L.Structure M] →
+        [inst_1 : L.Structure N] →
+          [DecidableEq M] →
+            [DecidableEq N] →
+              FiniteCompare.Signature L →
+                FiniteCompare.Enumeration M →
+                  FiniteCompare.Enumeration N →
+                    FiniteCompare.RelationDecision L M → FiniteCompare.RelationDecision L N → ℕ → ℕ → Option L.Sentence
+@FiniteCompare.compareSentence_none_iff : ∀ {L : FirstOrder.Language} {M : Type u_1} {N : Type u_2}
+  [inst : L.Structure M] [inst_1 : L.Structure N] [inst_2 : DecidableEq M] [inst_3 : DecidableEq N]
+  (signature : FiniteCompare.Signature L) (left : FiniteCompare.Enumeration M) (right : FiniteCompare.Enumeration N)
+  (lm : FiniteCompare.RelationDecision L M) (ln : FiniteCompare.RelationDecision L N) (d n : ℕ),
+  FiniteCompare.compareSentence signature left right (fun {a} => lm) (fun {a} => ln) d n = none ↔
+    ∀ (φ : L.Sentence), quantifierRank φ ≤ n → formulaTermDepth φ ≤ d → (M ⊨ φ ↔ N ⊨ φ)
+@FiniteCompare.compareSentence_some_correct : ∀ {L : FirstOrder.Language} {M : Type u_1} {N : Type u_2}
+  [inst : L.Structure M] [inst_1 : L.Structure N] [inst_2 : DecidableEq M] [inst_3 : DecidableEq N]
+  (signature : FiniteCompare.Signature L) (left : FiniteCompare.Enumeration M) (right : FiniteCompare.Enumeration N)
+  (lm : FiniteCompare.RelationDecision L M) (ln : FiniteCompare.RelationDecision L N) {d n : ℕ} {φ : L.Sentence},
+  FiniteCompare.compareSentence signature left right (fun {a} => lm) (fun {a} => ln) d n = some φ →
+    quantifierRank φ ≤ n ∧ formulaTermDepth φ ≤ d ∧ M ⊨ φ ∧ ¬N ⊨ φ
+'Lindstrom.FiniteCompare.Enumeration.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteCompare.Signature.finite_symbols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteCompare.mem_tuples' depends on axioms: [propext, Quot.sound]
+'Lindstrom.FiniteCompare.mem_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteCompare.mem_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteCompare.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteCompare.Result.none_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteCompare.Result.some_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteCompare.compareSentence_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteCompare.compareSentence_some_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@projective_finiteness_of_not_fo : ∀ {A : AbstractLogic} {R : Vocabulary},
+  A.IsoInvariant →
+    A.ExpansionInvariant →
+      Relativization A →
+        A.BoolClosed →
+          A.FO_LE →
+            A.CountableModelProperty →
+              ∀ {φ : A.Sentence R},
+                (¬∃ ψ, ∀ (W : World R), A.Holds φ W ↔ W.Carrier ⊨ ψ) →
+                  ∀ {F : Finset (RelSymbol R)},
+                    Supports A φ F → ∃ χ, ProjectivelyDefinesFiniteness Encoding.Ranked.index χ
+@le_fo_of_effective_validity_and_finite_obstruction : ∀ {A : AbstractLogic} {R T : Vocabulary},
+  A.IsoInvariant →
+    A.ExpansionInvariant →
+      Relativization A →
+        A.BoolClosed →
+          A.FO_LE →
+            FiniteOccurrence A →
+              A.CountableModelProperty →
+                ∀ (E : EffectivePresentation A (Joint (Encoding.Ranked R) T)),
+                  Function.Surjective E.read →
+                    REPred E.Valid →
+                      ∀ (input : ℕ → (lang T).Sentence),
+                        (¬REPred fun n => FiniteValid T (input n)) →
+                          ∀ (tr : ℕ → ℕ),
+                            Computable tr →
+                              (∀ (n : ℕ) (W : World (Joint (Encoding.Ranked R) T)),
+                                  A.Holds (E.read (tr n)) W ↔
+                                    W.Carrier ⊨ guardedInput Encoding.Ranked.index (input n)) →
+                                ∀ (φ : A.Sentence R), ∃ ψ, ∀ (W : World R), A.Holds φ W ↔ W.Carrier ⊨ ψ
+'Lindstrom.Encoding.rankedClause_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Encoding.Witness.indexEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Encoding.Witness.ranked_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Encoding.RankedSystem.active_of_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Encoding.no_infinite_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.projective_finiteness_of_not_fo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.realize_guardedInput' depends on axioms: [propext, Quot.sound]
+'Lindstrom.insertInputIso' depends on axioms: [Quot.sound]
+'Lindstrom.finiteValid_iff_guarded_consequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.finiteValidity_re_of_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.le_fo_of_effective_validity_and_finite_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.primrec_boundedHaltCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.halts_iff_boundedHaltCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.finiteValidity_not_re_of_halting_encoding' depends on axioms: [propext, Classical.choice, Quot.sound]

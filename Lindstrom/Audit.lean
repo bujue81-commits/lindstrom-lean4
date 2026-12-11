@@ -189,3 +189,47 @@ example : Lindstrom.Native.firstOrder.{u,v,max u v w}.LE_FO :=
 #print axioms Lindstrom.NativeRankZero.termDepth_iterateBase
 #print axioms Lindstrom.NativeRankZero.chain_namedBy_closed_terms
 #print axioms Lindstrom.NativeRankZero.chain_isomorphism_sentence_rank_one
+
+#check @Lindstrom.GeneratorRankSharpness.generator_count_lower_bound
+#check @Lindstrom.GeneratorRankSharpness.cycles_isolating_sentence_exact_rank
+#print axioms Lindstrom.GeneratorRankSharpness.finite_vocabulary
+#print axioms Lindstrom.GeneratorRankSharpness.realize_index
+#print axioms Lindstrom.GeneratorRankSharpness.realize_label
+#print axioms Lindstrom.GeneratorRankSharpness.preserve_formula
+#print axioms Lindstrom.GeneratorRankSharpness.cycles_agree_at_count
+#print axioms Lindstrom.GeneratorRankSharpness.standard_generators_name_cycles
+#print axioms Lindstrom.GeneratorRankSharpness.standard_generators_generate
+#print axioms Lindstrom.GeneratorRankSharpness.generator_count_lower_bound
+#print axioms Lindstrom.GeneratorRankSharpness.cycles_rank_lower_bound
+#print axioms Lindstrom.GeneratorRankSharpness.cycles_isolating_sentence_exact_rank
+
+#check @Lindstrom.FiniteCompare.compareSentence
+#check @Lindstrom.FiniteCompare.compareSentence_none_iff
+#check @Lindstrom.FiniteCompare.compareSentence_some_correct
+#print axioms Lindstrom.FiniteCompare.Enumeration.finite
+#print axioms Lindstrom.FiniteCompare.Signature.finite_symbols
+#print axioms Lindstrom.FiniteCompare.mem_tuples
+#print axioms Lindstrom.FiniteCompare.mem_terms
+#print axioms Lindstrom.FiniteCompare.mem_atoms
+#print axioms Lindstrom.FiniteCompare.compare
+#print axioms Lindstrom.FiniteCompare.Result.none_iff
+#print axioms Lindstrom.FiniteCompare.Result.some_correct
+#print axioms Lindstrom.FiniteCompare.compareSentence_none_iff
+#print axioms Lindstrom.FiniteCompare.compareSentence_some_correct
+
+#check @Lindstrom.projective_finiteness_of_not_fo
+#check @Lindstrom.le_fo_of_effective_validity_and_finite_obstruction
+#print axioms Lindstrom.Encoding.rankedClause_correct
+#print axioms Lindstrom.Encoding.Witness.indexEquiv
+#print axioms Lindstrom.Encoding.Witness.ranked_system
+#print axioms Lindstrom.Encoding.RankedSystem.active_of_infinite
+#print axioms Lindstrom.Encoding.no_infinite_index
+#print axioms Lindstrom.projective_finiteness_of_not_fo
+#print axioms Lindstrom.realize_guardedInput
+#print axioms Lindstrom.insertInputIso
+#print axioms Lindstrom.finiteValid_iff_guarded_consequence
+#print axioms Lindstrom.finiteValidity_re_of_projective
+#print axioms Lindstrom.le_fo_of_effective_validity_and_finite_obstruction
+#print axioms Lindstrom.primrec_boundedHaltCheck
+#print axioms Lindstrom.halts_iff_boundedHaltCheck
+#print axioms Lindstrom.finiteValidity_not_re_of_halting_encoding
