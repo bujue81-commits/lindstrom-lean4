@@ -20,8 +20,12 @@
 1. **统一层索引。** `rankedClause_correct` 证明一个 Mathlib 一阶句子刻画局部层条件。一个一元谓词指定索引域，一个二元关系把代码指派给索引，另一个二元关系比较索引。条件要求一个有代码的最小索引，非末端索引有无中间点的后继，并要求沿每个这样的后继双向扩张图。比较关系只需满足代码中明列的局部条件。对深度 d，`Witness.ranked_system` 用 `Fin (d+1)` 的严格顺序实现这些条件。两侧的原始关系解释和零元关系均沿用既有见证。
 2. **排除无限投影。** 最小索引的前缀有限，有限前缀在无中间点的后继处仍然有限。若整个索引域无限，每个有限前缀都还能扩张。因此 `RankedSystem.active_of_infinite` 证明位于有限前缀处的图组成非空双向扩张系统。`no_infinite_index` 把这批图标记到活动谓词，使用第一定理已有的单句描述、句子级 LS 和可数 back-and-forth 得出矛盾。`projective_finiteness_of_not_fo` 合并两条论证，给出恰好所有正有限大小的投影。
 3. **拼接有限输入。** `guardedInput` 在和词汇中嵌入输入 FO 句子并将量词限制到投影。`insertInputIso` 证明任意同大小有限输入结构都能在该投影上实现，包括任意解释的零元关系。于是 `finiteValid_iff_guarded_consequence` 把输入的有限有效性刻画为固定投影句对相对化输入的语义后承。
-4. **有效归约。** `finiteValidity_re_of_projective` 使用 computable 的合取、否定和受限输入翻译，加上一个固定的投影句代码，得到到抽象有效性的可计算归约。`le_fo_of_effective_validity_and_finite_obstruction` 对给定纯关系词汇导出一阶可定义性，等价覆盖载体 universe 内的全部非空结构。
-5. **停机端的接口。** `boundedHaltCheck` 使用 Mathlib 的 `Code.evaln` 检查编码的程序是否在给定界内停机。`primrec_boundedHaltCheck` 证明这是一个原始递归函数，`halts_iff_boundedHaltCheck` 证明停机恰好等价于存在一个接受界。`finiteValidity_not_re_of_halting_encoding` 从 Mathlib FO 句子族的有限模型正确性，调用 `ComputablePred.halting_problem_not_re` 推出所需非递归可枚举性。还需实现固定词汇的句子族，使程序有接受界当且仅当对应输入句有有限反模型，并给出相对化输入的有效句法译码。
+4. **有效归约。** `finiteValidity_re_of_projective` 使用可计算的合取、否定和受限输入翻译，加上一个固定的投影句代码，得到到抽象有效性的可计算归约。
+5. **有限算术。** `realize_axioms` 用一个 FO 句子给出严格全序、加法和乘法图的递推公理。有限模型的顺序与某个 `Fin n` 同构。`add_iff` 和 `mul_iff` 表明这些关系恰好是初始段上的自然数运算图。`pair_iff` 进一步定义 Mathlib 的自然数配对函数。`eval_numeral` 刻画指定自然数在初始段中的位置。固定词汇中的第四个关系保存计算记录，在纯算术公理中任意解释。
+6. **计算规则。** `Program.of_primrec` 从 Mathlib 的原始递归证明取得一个有限程序表达式。`Evaluation.exists_bound` 为每次求值找到一个容纳整个计算证书的有限初始段。用三元关系保存程序标签、输入和输出。由 `eval_checksClause`，它在有限模型中满足各个局部计算规则，当且仅当相应的 Mathlib 一阶校验句成立。`Evaluation.of_checks` 对程序结构归纳，对原始递归的递推参数再作自然数归纳，证明校验图中每条记录都给出真实证书。`graph_canonical` 用有界证书解释标准有限模型中的计算关系。
+7. **停机与有限模型。** `boundedHaltCheck` 使用 Mathlib 的 `Code.evaln`，其原始递归性已证明。`finite_model_computation_iff` 把指定的输入输出查询转换为一阶有限可满足性。`finite_model_halts_iff` 专门化到停机检查器，将程序停机等价于对应句子有有限模型。取该句的否定，并调用 Mathlib 的停机补集定理，得到 `trakhtenbrot_finite_validity`。
+8. **统一的输入编码。** `ArithmeticCode` 用 de Bruijn 索引编码固定输入词汇的 Mathlib 有界公式。`Codec.read_write` 证明结构解码与编码复合为恒等，`Codec.readNat_surjective` 把该结论专门化到所有闭句。`primrec_numeral` 构造原始递归的数词代码。停机归约的算术公理、计算校验公式和查询的其余成分只需固定代码，随输入变化的部分由数词代码生成。`computationCode_realize_iff` 证明生成的代码在有限模型上的正确性；`halting_complement_reduces_to_finite_validity` 给出 Mathlib `ManyOneReducible` 的实例。
+9. **表达力上界。** `lindstrom_second_theorem_of_effective_fo` 只要求固定输入词汇的全体一阶代码有统一的可计算嵌入，并要求对抽象句子代码做可计算一元相对化。`EffectiveFOOperations.translate_correct` 证明这两项运算复合后满足相对化语义。可计算归约只在投影句成立的模型中使用这一等价，此时投影论域已知非空。这样得到的 Mathlib 一阶等价句覆盖指定载体 universe 内的全部非空结构。
 
 ```mermaid
 flowchart TD
@@ -30,10 +34,32 @@ flowchart TD
   prefix[无限索引中的有限前缀] --> active[活动图与单句 LS]
   active --> proj
   proj --> red[有限有效性到抽象有效性的可计算归约]
-  halt[Mathlib 停机补集非 r.e.] --> obstruction[有限有效性非 r.e.]
-  encoding[待证明的停机有限模型编码] -.-> obstruction
-  red --> conditional[有显式有限有效性前提的 FO 上界]
-  obstruction --> conditional
+  finite[有限算术的自然数坐标] --> encoding[停机有限模型编码]
+  cert[有界原始递归计算证书] --> encoding
+  halt[Mathlib 停机补集非 r.e.] --> obstruction[固定输入族有限有效性非 r.e.]
+  codec[统一 FO 编码与原始递归代码生成] --> obstruction
+  encoding --> obstruction
+  red --> second[给定有效呈示下的第二定理]
+  obstruction --> second
+  presentation[统一 FO 嵌入与可计算相对化] --> second
+```
+
+## 第二定理的原生含函数版本
+
+1. **原生投影有限性。** `RankedCode L` 在两份带函数的原语言和原生部分同构编码上扩张三个层索引谓词。`ranked_clause_describes` 使用已验证的函数图到原生项等式的译码，让同一套有限层条件在原生语言中由一阶句子表达。`NativeWitness.ranked_system` 以各秩的分歧模型实现有限层，函数图的真值通过 `NativeWitness.good_transfer` 沿部分匹配转移。无限层域产生活动系统后，`Native.active_split_impossible` 复用第一定理的原生修复与单句 LS，保持相对化句的有限支撑并把两侧变成可取 reduct 的函数闭子域。
+2. **在纯关系 reduct 上解释算术。** `Native.UnaryDomain` 是一元谓词所选的子集。`Native.arithmeticWorld` 只读取算术关系与该标记，所以即使原语言的常元不落在投影域，算术句仍有明确的限制语义。`Native.insertArithmetic_world` 复用纯关系扩张，将任意同基数的有限算术结构放进该域。`Native.insertArithmetic_reduct` 证明扩张的原生 reduct 等于原模型。`Native.finiteValid_iff_nativeGuarded` 得到对原生辅助模型的后承等价。
+3. **先相对化一阶代码，再嵌入。** `MarkedCodec.read_write` 覆盖四个算术关系和一个一元标记上的所有一阶句子。`MarkedCodec.primrec_guardNat` 给出原始递归代码变换。`MarkedCodec.readNat_guardNat` 对所有输入代码证明解码等于 Mathlib 一阶量词相对化。原生有效呈示只需提供这一固定扩张词汇的统一一阶代码嵌入。
+4. **归约与全模型结论。** `Native.finiteValidity_re_of_projective` 用已知的停机有限模型编码与原生投影句把有限有效性归约到抽象有效性。若存在非一阶可定义的原生句子，有限有效性将是递归可枚举的，矛盾。`Native.lindstrom_second_sentence` 输出原语言的 `L.Sentence`，直接量化指定载体 universe 中的所有非空 `L.Structure`。
+
+```mermaid
+flowchart TD
+  rank[原生各秩分歧模型] --> proj[原生投影定义有限性]
+  fix[函数闭域修复与单句 LS] --> proj
+  guard[一阶数值编码上的原始递归相对化] --> red[到原生抽象有效性的可计算归约]
+  proj --> red
+  arith[保留原生 reduct 的纯关系算术扩张] --> red
+  red --> result[原生第二定理]
+  halt[停机补集到有限有效性的多对一归约] --> result
 ```
 
 ## 第一定理依赖图

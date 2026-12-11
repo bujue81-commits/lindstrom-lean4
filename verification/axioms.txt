@@ -355,3 +355,119 @@ GeneratorRankSharpness.cycles_isolating_sentence_exact_rank : ∀ (k : ℕ),
 'Lindstrom.primrec_boundedHaltCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Lindstrom.halts_iff_boundedHaltCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Lindstrom.finiteValidity_not_re_of_halting_encoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteComputation.finite_model_halts_iff : ∀ (c : Nat.Partrec.Code),
+  (∃ W, Finite W.Carrier ∧ W.Carrier ⊨ FiniteComputation.haltingSentence (Encodable.encode c)) ↔ (c.eval 0).Dom
+@lindstrom_second_theorem : ∀ {A : AbstractLogic} {R : Vocabulary},
+  A.IsoInvariant →
+    A.ExpansionInvariant →
+      Relativization A →
+        A.BoolClosed →
+          A.FO_LE →
+            FiniteOccurrence A →
+              A.CountableModelProperty →
+                ∀ (E : EffectivePresentation A (Joint (Encoding.Ranked R) FiniteArithmetic.Symbol)),
+                  Function.Surjective E.read →
+                    REPred E.Valid →
+                      ∀ (tr : ℕ → ℕ),
+                        Computable tr →
+                          (∀ (n : ℕ) (W : World (Joint (Encoding.Ranked R) FiniteArithmetic.Symbol)),
+                              A.Holds (E.read (tr n)) W ↔
+                                W.Carrier ⊨
+                                  guardedInput Encoding.Ranked.index (FiniteComputation.finiteValidityInput n)) →
+                            ∀ (φ : A.Sentence R), ∃ ψ, ∀ (W : World R), A.Holds φ W ↔ W.Carrier ⊨ ψ
+'Lindstrom.FiniteArithmetic.finite_symbols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteArithmetic.realize_axioms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteArithmetic.orderedCoordinates_less' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteArithmetic.add_iff' depends on axioms: [propext, Quot.sound]
+'Lindstrom.FiniteArithmetic.mul_iff' depends on axioms: [propext, Quot.sound]
+'Lindstrom.FiniteArithmetic.pair_iff' depends on axioms: [propext, Quot.sound]
+'Lindstrom.FiniteArithmetic.eval_numeral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteArithmetic.standard_axioms' depends on axioms: [propext, Quot.sound]
+'Lindstrom.FiniteComputation.Program.of_primrec' does not depend on any axioms
+'Lindstrom.FiniteComputation.Evaluation.exists_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteComputation.Evaluation.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteComputation.Evaluation.of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteComputation.graph_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteComputation.Syntax.eval_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteComputation.Syntax.eval_checksClause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteComputation.finite_model_computation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteComputation.finite_model_halts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteComputation.trakhtenbrot_finite_validity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.lindstrom_second_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteArithmetic.Codec.readNat_surjective : Function.Surjective FiniteArithmetic.Codec.readNat
+FiniteComputation.halting_complement_reduces_to_finite_validity : (fun c => ¬(c.eval 0).Dom) ≤₀ fun n =>
+  FiniteValid FiniteArithmetic.Symbol (FiniteArithmetic.Codec.readNat n)
+@lindstrom_second_theorem_of_effective_fo : ∀ {A : AbstractLogic} {R : Vocabulary},
+  A.IsoInvariant →
+    A.ExpansionInvariant →
+      Relativization A →
+        A.BoolClosed →
+          A.FO_LE →
+            FiniteOccurrence A →
+              A.CountableModelProperty →
+                ∀ (E : EffectivePresentation A (Joint (Encoding.Ranked R) FiniteArithmetic.Symbol)),
+                  Function.Surjective E.read →
+                    REPred E.Valid →
+                      ∀ (ops : EffectiveFOOperations E Encoding.Ranked.index) (φ : A.Sentence R),
+                        ∃ ψ, ∀ (W : World R), A.Holds φ W ↔ W.Carrier ⊨ ψ
+'Lindstrom.FiniteArithmetic.Codec.read_write' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteArithmetic.Codec.readNat_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteArithmetic.Codec.primrec_numeral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteArithmetic.Codec.realize_numeral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteComputation.computationCode_realize_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteComputation.primrec_reductionCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteComputation.read_reductionCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteComputation.halting_complement_reduces_to_finite_validity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.FiniteComputation.trakhtenbrot_coded_validity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.finiteValidity_re_of_projective_on_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.EffectiveFOOperations.translate_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.lindstrom_second_theorem_of_effective_fo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Native.lindstrom_second_theorem : ∀ {A : Native.Logic} {L : FirstOrder.Language},
+  A.IsoInvariant →
+    A.ExpansionInvariant →
+      Native.Relativization A →
+        A.BoolClosed →
+          A.FO_LE →
+            Native.FiniteOccurrence A →
+              A.CountableModelProperty →
+                ∀ (E : Native.EffectivePresentation A (Native.WithArithmetic (Native.RankedCode L))),
+                  Function.Surjective E.read →
+                    REPred E.Valid →
+                      ∀ (ops : Native.EffectiveArithmeticEmbedding E Native.rankedIndex) (φ : A.Sentence L),
+                        ∃ ψ, ∀ (M : Native.Model L), A.Holds φ M ↔ M.Carrier ⊨ ψ
+@Native.lindstrom_second_sentence : ∀ {A : Native.Logic} {L : FirstOrder.Language},
+  A.IsoInvariant →
+    A.ExpansionInvariant →
+      Native.Relativization A →
+        A.BoolClosed →
+          A.FO_LE →
+            Native.FiniteOccurrence A →
+              A.CountableModelProperty →
+                ∀ (E : Native.EffectivePresentation A (Native.WithArithmetic (Native.RankedCode L))),
+                  Function.Surjective E.read →
+                    REPred E.Valid →
+                      ∀ (ops : Native.EffectiveArithmeticEmbedding E Native.rankedIndex) (φ : A.Sentence L),
+                        ∃ ψ,
+                          ∀ (M : Type u_3) [inst : Nonempty M] [inst_1 : L.Structure M],
+                            A.Holds φ (Native.Model.pack L M) ↔ M ⊨ ψ
+'Lindstrom.Native.read_markActive' depends on axioms: [propext, Quot.sound]
+'Lindstrom.Native.side_markActive' depends on axioms: [propext, Quot.sound]
+'Lindstrom.Native.active_split_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.NativeWitness.ranked_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.projective_finiteness_of_not_fo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteArithmetic.MarkedCodec.primrec_guardCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteArithmetic.MarkedCodec.read_write' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteArithmetic.MarkedCodec.readNat_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteArithmetic.MarkedCodec.primrec_guardNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteArithmetic.MarkedCodec.readNat_guardNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.realize_guardedArithmeticSentence' depends on axioms: [propext, Quot.sound]
+'Lindstrom.Native.insertArithmetic_world' depends on axioms: [Quot.sound]
+'Lindstrom.Native.finiteValid_iff_nativeGuarded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.EffectiveArithmeticEmbedding.translate_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.Native.finiteValidity_re_of_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.lindstrom_second_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.lindstrom_second_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -13,11 +13,15 @@
 
 共同正则性包括结构同构不变性、沿逐元数单射翻译句子并与 reduct 相容、否定与合取封闭，以及对非空一元谓词论域的相对化。原生混合语言的相对化使用新谓词，且要求其论域在原语言的函数解释下封闭，含零元函数。双射重命名是单射翻译的特例。将结论与假设 `A.FO_LE` 合并，即得双向表达力等价。
 
-## 第二定理的进展
+## 第二定理
+
+[`Native.lindstrom_second_theorem`](Lindstrom/NativeSecondTheorem.lean) 覆盖具备所述有效呈示的一般 Mathlib 语言，包含个体常元及任意有限元数函数。它要求辅助词汇上的递归可枚举有效性、可计算布尔运算和对含一元标记的算术一阶句子的统一可计算嵌入。`guardNat` 在代码层面生成相对化，投影算术只在纯关系 reduct 中解释。[`Native.lindstrom_second_sentence`](Lindstrom/NativeSecondTheorem.lean) 直接量化指定载体 universe 中的全部非空结构。
 
 `projective_finiteness_of_not_fo` 已证明纯关系语言上的关键引理。具有有限语义支撑的抽象句子若无法用一阶句子定义，可以构造一个辅助抽象句子，其指定一元谓词的论域在任何模型中都非空且有限，并且每个正有限大小都能实现。该引理使用句子级 Löwenheim–Skolem 性质。
 
-`finiteValidity_re_of_projective` 将一阶有限有效性可计算地归约为抽象逻辑有效性。`le_fo_of_effective_validity_and_finite_obstruction` 在给定适用的有效句法呈示和有限有效性非递归可枚举性时，导出原语言中对所有非空结构成立的一阶语义等价。第二定理的完整证明仍需为一个固定关系词汇构造停机问题的一阶有限模型编码，并验证用于有效归约的句法翻译。详见 [证明说明](PROOF.md#第二定理的投影有限性和有效归约)。
+`finite_model_halts_iff` 在固定的有限纯关系词汇中给出真正的 Mathlib 一阶句子，证明它有有限模型当且仅当给定程序停机。`trakhtenbrot_finite_validity` 推出该输入族的有限有效性非递归可枚举。`lindstrom_second_theorem` 用这个结果闭合有限有效性障碍，从抽象逻辑的句子级 LS、有限出现性质和有效呈示推出一阶可定义性。结论适用于指定载体 universe 内的所有非空结构。
+
+新版 `lindstrom_second_theorem_of_effective_fo` 从固定输入词汇上的统一一阶嵌入和抽象句子代码的可计算一元相对化，推出所用输入族的有效翻译。`Codec.readNat_surjective` 覆盖固定词汇上的全部 Mathlib 一阶句子，`primrec_reductionCode` 证明停机归约的输入代码可由原始递归函数生成。详见 [证明说明](PROOF.md#第二定理的投影有限性和有效归约)。
 
 ## 双向刻画
 

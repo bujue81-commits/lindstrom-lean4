@@ -86,10 +86,10 @@ theorem copy_right (r : GraphSymbol L n) (xs : Fin n → (model M N F d).Carrier
 theorem start (eq : reductProfile F d (V M) = reductProfile F d (U N)) :
     ∃ p, marked (read C) (.level (some 0)) p := Witness.start eq
 
-theorem step {k} (h : k < d) : StepAt (read C) F k (k+1 : ℕ) := by
-  intro p hp
-  obtain ⟨⟨he,hr⟩,hl,hh⟩ := Witness.stepAt (V := V M) (U := U N) (F := F) h p hp
-  refine ⟨⟨he,?_⟩,hl,hh⟩
+theorem good_transfer (p : (model M N F d).Carrier) (h : GoodAt W F p) :
+    GoodAt (read C) F p := by
+  obtain ⟨he,hr⟩ := h
+  refine ⟨he,?_⟩
   intro r hrF xs ys linked'
   have sorts (i : Fin r.1) : marked W (.domain false) (xs i) ∧ marked W (.domain true) (ys i) := by
     have edge : Witness.graph (V M) (U N) p (xs i) (ys i) := linked' i
@@ -97,6 +97,11 @@ theorem step {k} (h : k < d) : StepAt (read C) F k (k+1 : ℕ) := by
     exact ⟨⟨a,ha⟩,⟨b,hb⟩⟩
   exact (copy_left r.2 xs (fun i => (sorts i).1)).trans
     ((hr r hrF xs ys linked').trans (copy_right r.2 ys (fun i => (sorts i).2)).symm)
+
+theorem step {k} (h : k < d) : StepAt (read C) F k (k+1 : ℕ) := by
+  intro p hp
+  obtain ⟨hg,hl,hr⟩ := Witness.stepAt (V := V M) (U := U N) (F := F) h p hp
+  exact ⟨good_transfer p hg,hl,hr⟩
 
 end NativeWitness
 end Lindstrom.Native

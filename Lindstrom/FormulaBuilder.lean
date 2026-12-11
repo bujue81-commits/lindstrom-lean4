@@ -24,9 +24,28 @@ def imp (a b : Clause R α) : Clause R α :=
 def conj (a b : Clause R α) : Clause R α :=
   ⟨a.formula ⊓ b.formula,fun W v => a.eval W v ∧ b.eval W v,
    fun W v => by rw [Formula.realize_inf, a.correct,b.correct]⟩
+def disj (a b : Clause R α) : Clause R α :=
+  ⟨a.formula ⊔ b.formula, fun W v => a.eval W v ∨ b.eval W v,
+   fun W v => by rw [Formula.realize_sup, a.correct, b.correct]⟩
+def neg (a : Clause R α) : Clause R α :=
+  ⟨a.formula.not, fun W v => ¬ a.eval W v, fun W v => by rw [Formula.realize_not, a.correct]⟩
 def iff (a b : Clause R α) : Clause R α :=
   ⟨a.formula.iff b.formula,fun W v => a.eval W v ↔ b.eval W v,
    fun W v => by rw [Formula.realize_iff, a.correct,b.correct]⟩
+
+def rel₂ (r : R 2) (a b : α) : Clause R α :=
+  let c := rel r ![a,b]
+  ⟨c.formula, fun W v => W.rel r ![v a,v b], fun W v => by
+    refine (c.correct W v).trans (iff_of_eq (congrArg (W.rel r) ?_))
+    funext i
+    exact Fin.cases rfl (Fin.cases rfl (fun j => Fin.elim0 j)) i⟩
+
+def rel₃ (r : R 3) (a b c : α) : Clause R α :=
+  let p := rel r ![a,b,c]
+  ⟨p.formula, fun W v => W.rel r ![v a,v b,v c], fun W v => by
+    refine (p.correct W v).trans (iff_of_eq (congrArg (W.rel r) ?_))
+    funext i
+    exact Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun j => Fin.elim0 j))) i⟩
 
 noncomputable def allOf {ι : Type*} [Finite ι] (a : ι → Clause R α) : Clause R α :=
   ⟨Formula.iInf (fun i => (a i).formula),fun W v => ∀ i, (a i).eval W v,
@@ -35,6 +54,10 @@ noncomputable def allOf {ι : Type*} [Finite ι] (a : ι → Clause R α) : Clau
 noncomputable def allTuple (β : Type*) [Finite β] (a : Clause R (α ⊕ β)) : Clause R α :=
   ⟨a.formula.iAlls β,fun W v => ∀ xs, a.eval W (Sum.elim v xs),
    fun W v => by simp only [Formula.realize_iAlls, Clause.correct]⟩
+
+noncomputable def exTuple (β : Type*) [Finite β] (a : Clause R (α ⊕ β)) : Clause R α :=
+  ⟨a.formula.iExs β, fun W v => ∃ xs, a.eval W (Sum.elim v xs),
+    fun W v => by simp only [Formula.realize_iExs, Clause.correct]⟩
 
 noncomputable def all (a : Clause R (α ⊕ Unit)) : Clause R α :=
   ⟨a.formula.iAlls Unit,fun W v => ∀ x, a.eval W (Sum.elim v (fun _ => x)),

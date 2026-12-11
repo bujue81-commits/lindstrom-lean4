@@ -118,40 +118,34 @@ theorem closure_describes {A : Logic} (hf : A.FO_LE) (s : Bool)
   obtain ⟨p,hp⟩ := hf _ ((sideMap s).onSentence (closedSentence F))
   exact ⟨p,fun M => (hp M).trans ((M.realize_reduct (sideMap s) _).trans (eval_closed (side M s) F))⟩
 
-def activate (M : Model (Code L)) : Model (Code L) where
+/-- Replace the active-code predicate in a native auxiliary model. -/
+def markActive (M : Model (Code L)) (P : M.Carrier → Prop) : Model (Code L) where
   Carrier := M.Carrier
   nonempty := M.nonempty
   structureOn := {
     funMap := M.structureOn.funMap
     RelMap := fun {_} r xs => match r with
-      | .inr (.level none) => ∃ k : ℕ, M.structureOn.RelMap (.inr (.level (some k))) xs
+      | .inr (.level none) => P (xs 0)
       | .inr (.level (some k)) => M.structureOn.RelMap (.inr (.level (some k))) xs
       | .inr (.domain s) => M.structureOn.RelMap (.inr (.domain s)) xs
       | .inr .graph => M.structureOn.RelMap (.inr .graph) xs
       | .inl r => M.structureOn.RelMap (.inl r) xs }
 
-theorem read_activate (M : Model (Code L)) :
-    read (activate M) = Encoding.activate (read M) := by
-  have h : (fun n => @(read (activate M)).rel n) =
-      (fun n => @(Encoding.activate (read M)).rel n) := by
+theorem read_markActive (M : Model (Code L)) (P : M.Carrier → Prop) :
+    read (markActive M P) = Encoding.markActive (read M) P := by
+  have h : (fun n => @(read (markActive M P)).rel n) =
+      (fun n => @(Encoding.markActive (read M) P).rel n) := by
     funext n r xs
     cases r with
     | copy s r => cases r <;> cases s <;> rfl
-    | level j =>
-      cases j with
-      | some k => rfl
-      | none =>
-        apply propext
-        constructor <;> rintro ⟨k,hk⟩ <;>
-          exact ⟨k,by
-            have eq : xs = fun _ => xs 0 := funext fun i => congrArg xs (Subsingleton.elim i 0)
-            exact eq ▸ hk⟩
+    | level j => cases j <;> rfl
     | domain s => rfl
     | graph => rfl
   exact congrArg (fun r => World.mk M.Carrier M.nonempty (fun {n} => r n)) h
 
-theorem side_activate (M : Model (Code L)) (s : Bool) : side (activate M) s = side M s := by
-  have h : (fun n => @(side (activate M) s).structureOn.RelMap n) =
+theorem side_markActive (M : Model (Code L)) (P : M.Carrier → Prop) (s : Bool) :
+    side (markActive M P) s = side M s := by
+  have h : (fun n => @(side (markActive M P) s).structureOn.RelMap n) =
       (fun n => @(side M s).structureOn.RelMap n) := by
     funext n r xs
     cases r with
@@ -159,5 +153,15 @@ theorem side_activate (M : Model (Code L)) (s : Bool) : side (activate M) s = si
     | inr r => cases r; rfl
   exact congrArg (fun r => Model.mk M.Carrier M.nonempty
     { funMap := (side M s).structureOn.funMap, RelMap := fun {n} => r n }) h
+
+def activate (M : Model (Code L)) : Model (Code L) :=
+  markActive M (fun p => ∃ k : ℕ, marked (read M) (.level (some k)) p)
+
+theorem read_activate (M : Model (Code L)) :
+    read (activate M) = Encoding.activate (read M) :=
+  read_markActive M _
+
+theorem side_activate (M : Model (Code L)) (s : Bool) : side (activate M) s = side M s :=
+  side_markActive M _ s
 
 end Lindstrom.Native

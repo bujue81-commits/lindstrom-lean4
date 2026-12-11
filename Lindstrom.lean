@@ -12,4 +12,5 @@ public import Lindstrom.NativeProfiles
 public import Lindstrom.GeneratedRank
 public import Lindstrom.GeneratorRankSharpness
 public import Lindstrom.FiniteCompare
-public import Lindstrom.EffectiveReduction
+public import Lindstrom.CodedSecondTheorem
+public import Lindstrom.NativeSecondTheorem

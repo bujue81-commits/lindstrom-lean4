@@ -19,8 +19,16 @@
 | ProjectiveFiniteness | 从非 FO 可定义性得到投影有限性，使用有限语义支撑与句子级 LS |
 | FiniteValidity | 受限 FO 翻译及语义、任意有限模型的投影扩张、有限有效性与受限语义后承的等价 |
 | EffectiveReduction | Mathlib `REPred` 下的可计算归约、显式接受有限有效性障碍的 FO 上界、原始递归的有界停机检查器及其正确性、从停机编码正确性得到该障碍的传递引理 |
+| FiniteArithmetic | 固定有限关系词汇、一阶截断算术公理、有限模型的 `Fin n` 坐标及加法、乘法、配对和数词正确性 |
+| BoundedProgram、FiniteTrace | 从 Mathlib 原始递归证明提取程序、有限计算证书、局部校验的一阶定义及其双向正确性 |
+| Trakhtenbrot | 程序停机与固定词汇的一阶有限可满足性等价、固定输入族的有限有效性非递归可枚举、`lindstrom_second_theorem` |
+| ArithmeticCode、CodedNumerals | 固定输入词汇上所有 Mathlib 有界公式的编码与解码、句子代码的满射、原始递归数词生成及其语义 |
+| CodedSecondTheorem | 原始递归地生成归约代码、停机补集到整个一阶代码域上有限有效性的多对一归约、由统一有效 FO 嵌入及可计算相对化推出 `lindstrom_second_theorem_of_effective_fo` |
+| NativeProjectiveFiniteness | 在混合词汇中编码层索引，保留两侧的原生函数，从非一阶可定义性推出原生投影有限性 |
+| GuardedArithmeticCode、NativeFiniteValidity | 带一元标记的完整一阶编码、原始递归量词相对化及其正确性、保持原语言解释的有限输入扩张 |
+| NativeSecondTheorem | 混合词汇上由可计算代码嵌入和递归可枚举有效性推出一阶可定义性，含直接量化 Mathlib 结构的声明 |
 
-核心未证明的依赖是 Trakhtenbrot 路线中的固定关系词汇停机编码。需构造 `input : ℕ → (lang T).Sentence`，使停机当且仅当对应句存在有限反模型，再验证受限输入译码的可计算性。投影有限性允许任意关系符号 universe、载体 universe 和抽象句子 universe，元数可为零。有效结果按给定纯关系词汇陈述，要求从自然数到扩张词汇中抽象句子的编码呈示为满射，并假设有效的布尔运算与指定 FO 输入翻译。三变量片段与混合函数语言的第二定理均留作后续。
+`Native.lindstrom_second_theorem` 的输入直接属于原语言，可含任意有限元数函数和关系，包括零元函数。它要求由自然数满射呈示辅助词汇 `WithArithmetic (RankedCode L)` 中的抽象句子，有效性递归可枚举，否定和合取可计算，并给出含一元标记的算术一阶代码的可计算嵌入。量词相对化由 `guardNat` 实现。结论量化指定载体 universe 内的所有非空模型。纯关系版 `lindstrom_second_theorem_of_effective_fo` 保留原有的有效句法接口。三变量片段与任意 Mathlib 词汇的通用 `Primcodable` 实例留作后续。
 
 ## 模块与验证
 
@@ -58,7 +66,7 @@
 
 工具链锁在 `lean-toolchain`，Mathlib 与传递依赖锁在 `lake-manifest.json`。开发时复用了本机现有的 Mathlib 缓存。另在独立工作目录按 manifest 的提交检出各依赖，使用 Mathlib 二进制缓存，并从空的本项目构建目录重新编译。压缩包只包含本库源码、配置、说明和验证输出。
 
-实际运行了 `lake build` 和 `lake env lean Lindstrom/Audit.lean`。干净构建通过 2,320 项任务。179 条声明的审计只出现 `propext`、`Classical.choice`、`Quot.sound`。纯关系和原生混合语言的第一定理 A、B 两版均已闭合。第二定理的新增声明也纳入本次审计。[完整构建输出](verification/build.txt) · [公理审计原始输出](verification/axioms.txt)
+实际运行了 `lake build` 和 `lake env lean Lindstrom/Audit.lean`。干净构建通过 2,344 项任务。227 条声明的审计只出现 `propext`、`Classical.choice`、`Quot.sound`。审计覆盖第一、第二定理的纯关系和原生混合语言版本、停机多对一归约及代码级的一元相对化。[完整构建输出](verification/build.txt) · [公理审计原始输出](verification/axioms.txt)
 
 
 

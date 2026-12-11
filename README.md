@@ -1,8 +1,8 @@
-# Lindström’s First Theorem in Lean 4
+# Lindström’s Theorems in Lean 4
 
 [中文说明](README.zh-CN.md) · [Proof and dependency graph](PROOF.md) · [References](REFERENCES.md)
 
-This repository formalizes Lindström’s first theorem in Lean 4 and Mathlib. It includes a version for arbitrary Mathlib first-order languages, together with a separate proof for purely relational vocabularies.
+This repository formalizes Lindström’s first and second theorems in Lean 4 and Mathlib. It includes versions for native Mathlib first-order languages and independent proofs for purely relational vocabularies.
 
 ## What the theorem says
 
@@ -28,7 +28,12 @@ for every nonempty `L`-structure `M` in the specified carrier universe. The same
 - Full compactness yields finite **semantic support**. The proof keeps the original abstract sentence in its own language and uses the finite reduct only to compare models.
 - The countable model property applies to one satisfiable sentence at a time. In the native formulation, relativization uses a fresh unary predicate whose domain is nonempty and closed under the original functions, including constants.
 - The main theorem is universe-polymorphic in symbol, abstract sentence, and carrier universes. Each instance quantifies over all nonempty structures in its carrier universe. The Mathlib first-order instance uses a carrier universe at least as large as the symbol universes. See [the detailed scope](STATUS.md).
-- The first theorem is complete. Work toward the second theorem includes projective finiteness and a computable reduction with an explicit finite-validity hypothesis. The first-order finite-model encoding of halting remains open in this repository.
+
+## Second theorem
+
+[`Lindstrom.Native.lindstrom_second_theorem`](Lindstrom/NativeSecondTheorem.lean) applies to native Mathlib languages with constants and functions of arbitrary finite arity and with the stated effective presentation. It assumes the regularity conditions, finite semantic support, the sentence-level countable model property, recursively enumerable validity, computable Boolean operations, and a uniform computable embedding of codes for first-order arithmetic with one unary marker into the auxiliary language. The code for restricting arithmetic quantifiers to the marker is generated inside the proof. [`Lindstrom.Native.lindstrom_second_sentence`](Lindstrom/NativeSecondTheorem.lean) quantifies directly over all nonempty Mathlib structures in the given carrier universe.
+
+The fixed arithmetic vocabulary has one binary and three ternary relations. [Its codec](Lindstrom/ArithmeticCode.lean) covers every Mathlib first-order sentence in that vocabulary, and the halting reduction is primitive recursive on those codes. The [marked codec](Lindstrom/GuardedArithmeticCode.lean) provides the corresponding coverage with the marker and proves correctness of the computable guard. The [independent relational version](Lindstrom/CodedSecondTheorem.lean) factors the effective translation into a first-order input embedding and unary relativization on abstract sentence codes.
 
 ## Build and check
 
@@ -48,7 +53,7 @@ import Lindstrom
 #print axioms Lindstrom.lindstrom_first_theorem
 ```
 
-The checked snapshot built 2,320 jobs in a fresh project directory. Its 179 audited declarations depend only on `propext`, `Classical.choice`, and `Quot.sound`. [Build output](verification/build.txt) · [Axiom audit](verification/axioms.txt) · [Toolchain and dependency versions](verification/versions.txt)
+The checked snapshot built 2,344 jobs in a fresh project directory. Its 227 audited declarations depend only on `propext`, `Classical.choice`, and `Quot.sound`. [Build output](verification/build.txt) · [Axiom audit](verification/axioms.txt) · [Toolchain and dependency versions](verification/versions.txt)
 
 ## Sources and development disclosure
 

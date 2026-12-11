@@ -233,3 +233,61 @@ example : Lindstrom.Native.firstOrder.{u,v,max u v w}.LE_FO :=
 #print axioms Lindstrom.primrec_boundedHaltCheck
 #print axioms Lindstrom.halts_iff_boundedHaltCheck
 #print axioms Lindstrom.finiteValidity_not_re_of_halting_encoding
+
+#check @Lindstrom.FiniteComputation.finite_model_halts_iff
+#check @Lindstrom.lindstrom_second_theorem
+#print axioms Lindstrom.FiniteArithmetic.finite_symbols
+#print axioms Lindstrom.FiniteArithmetic.realize_axioms
+#print axioms Lindstrom.FiniteArithmetic.orderedCoordinates_less
+#print axioms Lindstrom.FiniteArithmetic.add_iff
+#print axioms Lindstrom.FiniteArithmetic.mul_iff
+#print axioms Lindstrom.FiniteArithmetic.pair_iff
+#print axioms Lindstrom.FiniteArithmetic.eval_numeral
+#print axioms Lindstrom.FiniteArithmetic.standard_axioms
+#print axioms Lindstrom.FiniteComputation.Program.of_primrec
+#print axioms Lindstrom.FiniteComputation.Evaluation.exists_bound
+#print axioms Lindstrom.FiniteComputation.Evaluation.sound
+#print axioms Lindstrom.FiniteComputation.Evaluation.of_checks
+#print axioms Lindstrom.FiniteComputation.graph_canonical
+#print axioms Lindstrom.FiniteComputation.Syntax.eval_rule
+#print axioms Lindstrom.FiniteComputation.Syntax.eval_checksClause
+#print axioms Lindstrom.FiniteComputation.finite_model_computation_iff
+#print axioms Lindstrom.FiniteComputation.finite_model_halts_iff
+#print axioms Lindstrom.FiniteComputation.trakhtenbrot_finite_validity
+#print axioms Lindstrom.lindstrom_second_theorem
+
+#check @Lindstrom.FiniteArithmetic.Codec.readNat_surjective
+#check @Lindstrom.FiniteComputation.halting_complement_reduces_to_finite_validity
+#check @Lindstrom.lindstrom_second_theorem_of_effective_fo
+#print axioms Lindstrom.FiniteArithmetic.Codec.read_write
+#print axioms Lindstrom.FiniteArithmetic.Codec.readNat_surjective
+#print axioms Lindstrom.FiniteArithmetic.Codec.primrec_numeral
+#print axioms Lindstrom.FiniteArithmetic.Codec.realize_numeral
+#print axioms Lindstrom.FiniteComputation.computationCode_realize_iff
+#print axioms Lindstrom.FiniteComputation.primrec_reductionCode
+#print axioms Lindstrom.FiniteComputation.read_reductionCode
+#print axioms Lindstrom.FiniteComputation.halting_complement_reduces_to_finite_validity
+#print axioms Lindstrom.FiniteComputation.trakhtenbrot_coded_validity
+#print axioms Lindstrom.finiteValidity_re_of_projective_on_models
+#print axioms Lindstrom.EffectiveFOOperations.translate_correct
+#print axioms Lindstrom.lindstrom_second_theorem_of_effective_fo
+
+#check @Lindstrom.Native.lindstrom_second_theorem
+#check @Lindstrom.Native.lindstrom_second_sentence
+#print axioms Lindstrom.Native.read_markActive
+#print axioms Lindstrom.Native.side_markActive
+#print axioms Lindstrom.Native.active_split_impossible
+#print axioms Lindstrom.Native.NativeWitness.ranked_system
+#print axioms Lindstrom.Native.projective_finiteness_of_not_fo
+#print axioms Lindstrom.FiniteArithmetic.MarkedCodec.primrec_guardCode
+#print axioms Lindstrom.FiniteArithmetic.MarkedCodec.read_write
+#print axioms Lindstrom.FiniteArithmetic.MarkedCodec.readNat_surjective
+#print axioms Lindstrom.FiniteArithmetic.MarkedCodec.primrec_guardNat
+#print axioms Lindstrom.FiniteArithmetic.MarkedCodec.readNat_guardNat
+#print axioms Lindstrom.Native.realize_guardedArithmeticSentence
+#print axioms Lindstrom.Native.insertArithmetic_world
+#print axioms Lindstrom.Native.finiteValid_iff_nativeGuarded
+#print axioms Lindstrom.Native.EffectiveArithmeticEmbedding.translate_guard
+#print axioms Lindstrom.Native.finiteValidity_re_of_projective
+#print axioms Lindstrom.Native.lindstrom_second_theorem
+#print axioms Lindstrom.Native.lindstrom_second_sentence

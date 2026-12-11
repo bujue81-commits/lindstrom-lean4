@@ -24,13 +24,14 @@ structure EffectivePresentation (A : AbstractLogic.{u,w,s}) (S : Vocabulary.{u})
 def EffectivePresentation.Valid (E : EffectivePresentation A S) (n : ℕ) : Prop :=
   ∀ W, A.Holds (E.read n) W
 
-/-- A fixed code for the translated antecedent can be built into the reduction. -/
-theorem finiteValidity_re_of_projective (E : EffectivePresentation A (Joint R T))
+/-- The translation needs to be correct on models of the fixed antecedent. -/
+theorem finiteValidity_re_of_projective_on_models (E : EffectivePresentation A (Joint R T))
     (hV : REPred E.Valid) {p : R 1} {χ : A.Sentence R}
     (hχ : ProjectivelyDefinesFiniteness p χ) (a : ℕ)
     (ha : ∀ W, A.Holds (E.read a) W ↔ A.Holds χ (W.reduct (leftSymbols R T)))
     (input : ℕ → (lang T).Sentence) (tr : ℕ → ℕ) (hc : Computable tr)
-    (ht : ∀ n W, A.Holds (E.read (tr n)) W ↔ Sentence.Realize W.Carrier (guardedInput p (input n))) :
+    (ht : ∀ n W, A.Holds χ (W.reduct (leftSymbols R T)) →
+      (A.Holds (E.read (tr n)) W ↔ Sentence.Realize W.Carrier (guardedInput p (input n)))) :
     REPred (fun n => FiniteValid.{u,w} T (input n)) := by
   let f n := E.neg (E.conj (a,E.neg (tr n)))
   have hf : Computable f := E.neg_computable.comp
@@ -42,10 +43,21 @@ theorem finiteValidity_re_of_projective (E : EffectivePresentation A (Joint R T)
   intro n
   rw [finiteValid_iff_guarded_consequence hχ]
   unfold EffectivePresentation.Valid
-  simp only [f,E.holds_neg,E.holds_conj,ha,ht]
+  simp only [f,E.holds_neg,E.holds_conj,ha]
   classical
-  exact forall_congr' fun _ => ⟨fun h hp => by_contra fun hn => h ⟨hp,hn⟩,
-    fun h ⟨hp,hn⟩ => hn (h hp)⟩
+  exact forall_congr' fun W =>
+    ⟨fun h hp => (ht n W hp).1 (by_contra fun hn => h ⟨hp,hn⟩),
+      fun h ⟨hp,hn⟩ => hn ((ht n W hp).2 (h hp))⟩
+
+/-- A fixed code for the translated antecedent can be built into the reduction. -/
+theorem finiteValidity_re_of_projective (E : EffectivePresentation A (Joint R T))
+    (hV : REPred E.Valid) {p : R 1} {χ : A.Sentence R}
+    (hχ : ProjectivelyDefinesFiniteness p χ) (a : ℕ)
+    (ha : ∀ W, A.Holds (E.read a) W ↔ A.Holds χ (W.reduct (leftSymbols R T)))
+    (input : ℕ → (lang T).Sentence) (tr : ℕ → ℕ) (hc : Computable tr)
+    (ht : ∀ n W, A.Holds (E.read (tr n)) W ↔ Sentence.Realize W.Carrier (guardedInput p (input n))) :
+    REPred (fun n => FiniteValid.{u,w} T (input n)) :=
+  finiteValidity_re_of_projective_on_models E hV hχ a ha input tr hc (fun n W _ => ht n W)
 
 /-- The effective part of the second theorem, for one relational vocabulary.
 The remaining obstruction is non-r.e. finite validity of the chosen first-order

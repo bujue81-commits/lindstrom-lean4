@@ -102,6 +102,34 @@ theorem encoding_theory (hi : A.IsoInvariant) (he : A.ExpansionInvariant) (hb : 
   | none => exact ⟨split_of_counterexamples hi relative E F d yes no,NativeWitness.start eq⟩
   | some n => exact NativeWitness.step (show n+1 ≤ d from Finset.le_sup (f := height) hiK)
 
+/-- An active back-and-forth system cannot separate two native reducts on a
+finitely supported, relativized abstract sentence. Only sentence-level LS is used. -/
+theorem active_split_impossible (hi : A.IsoInvariant) (he : A.ExpansionInvariant)
+    (hb : A.BoolClosed) (hf : A.FO_LE) (ls : A.CountableModelProperty)
+    {φ : A.Sentence L} {ψ : A.Sentence (Marked L)}
+    (relative : ∀ V hne hc, A.Holds ψ V ↔ A.Holds φ (restrict V hne hc))
+    {E₀ E : Finset (RelSymbol (GraphSymbol (Marked L)))} {F : Finset (RelSymbol (GraphSymbol L))}
+    (hF : Supports φ F) (hE₀ : Supports ψ E₀) (sub : E₀ ⊆ E)
+    (includes : ∀ r ∈ F, markSymbol r ∈ E) {M : Model (Code L)}
+    (hs : Split ψ E M) (ini : ∃ p, marked (read M) (.level none) p)
+    (stepM : StepAt (read M) F none none) : False := by
+  obtain ⟨θ,hθ⟩ := (split_describes he hb hf ψ E).and
+    ((level_describes hf none).and (step_describes hf F none none) hb) hb
+  obtain ⟨N,count,hN⟩ := ls _ θ ⟨M,(hθ _).2 ⟨hs,ini,stepM⟩⟩
+  obtain ⟨⟨⟨h₀,h₁,c₀,c₁⟩,yes,no⟩,ini,stepN⟩ := (hθ N).1 hN
+  let _ : Countable (read N).Carrier := count
+  obtain ⟨e⟩ := active_iso h₀ h₁ ini stepN
+  obtain ⟨l⟩ := graph_side_iso N false h₀ E c₀ F includes
+  obtain ⟨r⟩ := graph_side_iso N true h₁ E c₁ F includes
+  have transfer (s : Bool) (hne : Nonempty (domain (side N s))) (c : KeepsClosed (side N s) E) :
+      A.Holds ψ (side N s) ↔ A.Holds φ (repairedSide (side N s) hne E c) := by
+    apply Iff.trans _ (relative (repair (side N s) hne E) hne (repair_closed _ hne E c))
+    apply hE₀
+    intro r hr
+    exact repair_agree _ hne E r (sub hr)
+  exact no ((transfer true h₁ c₁).2 ((holds_of_support_iso hi hF _ _ (r.symm.comp (e.comp l))).1
+    ((transfer false h₀ c₀).1 yes)))
+
 /-- Native A version. Semantic finite occurrence is available in every vocabulary,
 including the expansion by the single relativizing predicate. -/
 theorem lindstrom_of_countable_compactness (hi : A.IsoInvariant) (he : A.ExpansionInvariant)
@@ -123,28 +151,14 @@ theorem lindstrom_of_countable_compactness (hi : A.IsoInvariant) (he : A.Expansi
     unfold Split SideConditions at *
     obtain ⟨⟨a,b,c,d⟩,yes,no⟩ := hSplit
     refine ⟨⟨a,b,?_,?_⟩,?_,?_⟩ <;> rwa [side_activate]
-  obtain ⟨θ,hθ⟩ := (split_describes he hb hf ψ E).and
-    ((level_describes hf none).and (step_describes hf F none none) hb) hb
   have active : ∃ q, marked (read (activate M)) (.level none) q := by
     rw [read_activate]
     exact ⟨p,0,hp⟩
   have stepActive : StepAt (read (activate M)) F none none := by
     rw [read_activate]
     exact activate_step (fun k => (hf' (some k) M).1 (hM (some k)))
-  obtain ⟨N,count,hN⟩ := ls _ θ ⟨activate M,(hθ _).2 ⟨splitActive,active,stepActive⟩⟩
-  obtain ⟨⟨⟨h₀,h₁,c₀,c₁⟩,yes,no⟩,ini,stepN⟩ := (hθ N).1 hN
-  let _ : Countable (read N).Carrier := count
-  obtain ⟨e⟩ := active_iso h₀ h₁ ini stepN
-  obtain ⟨l⟩ := graph_side_iso N false h₀ E c₀ F includes
-  obtain ⟨r⟩ := graph_side_iso N true h₁ E c₁ F includes
-  have transfer (s : Bool) (hne : Nonempty (domain (side N s))) (c : KeepsClosed (side N s) E) :
-      A.Holds ψ (side N s) ↔ A.Holds φ (repairedSide (side N s) hne E c) := by
-    apply Iff.trans _ (relative (repair (side N s) hne E) hne (repair_closed _ hne E c))
-    apply hE₀
-    intro r hr
-    exact repair_agree _ hne E r (Finset.mem_union_left _ hr)
-  exact no ((transfer true h₁ c₁).2 ((holds_of_support_iso hi hF _ _ (r.symm.comp (e.comp l))).1
-    ((transfer false h₀ c₀).1 yes)))
+  exact active_split_impossible hi he hb hf ls relative hF hE₀
+    (fun _ hr => Finset.mem_union_left _ hr) includes splitActive active stepActive
 
 /-- Native B version for all Mathlib languages, including constants and functions. -/
 theorem lindstrom_first_theorem (hi : A.IsoInvariant) (he : A.ExpansionInvariant)
