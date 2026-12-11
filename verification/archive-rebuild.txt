@@ -1,0 +1,71 @@
+Lindström Lean 4 release archive acceptance
+
+Archive SHA-256: A2FEB1EBBF36D1297EF4D6CA4B5D911D1CFF39E09834E0AF2417E071D4225B4E
+Free space in bytes: 12878893056
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+Dependency source: batch of separate local Git checkouts from the previously verified mirror.
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+Cli 50810f72af7618bee62fe9800dc26e806c188703
+
+GitHub checkout was attempted using the locked Mathlib revision. The connection was reset in both attempts.
+The rebuild used separate Git checkouts of the same locked revisions from the local mirror. No project build files were copied.
+The Mathlib binary cache was unpacked using the command documented in README.md.
+
+lake build
+Exit code 0
+✔ [2198/2278] Built Lindstrom.AbstractLogic (6.3s)
+✔ [2200/2278] Built Lindstrom.SemanticTypes (6.2s)
+✔ [2202/2278] Built Lindstrom.BackAndForth (6.4s)
+✔ [2204/2278] Built Lindstrom.CharacteristicFormula (5.5s)
+✔ [2206/2278] Built Lindstrom.GraphSystem (5.4s)
+✔ [2208/2278] Built Lindstrom.FormulaBuilder (5.5s)
+✔ [2210/2278] Built Lindstrom.FiniteOccurrence (5.5s)
+✔ [2212/2278] Built Lindstrom.FirstOrderInstance (5.2s)
+✔ [2214/2278] Built Lindstrom.FiniteLevels (5.3s)
+✔ [2216/2278] Built Lindstrom.LowenheimSkolem (5.3s)
+✔ [2218/2278] Built Lindstrom.FiniteReduct (5.4s)
+✔ [2220/2278] Built Lindstrom.Relativization (5.5s)
+✔ [2222/2278] Built Lindstrom.QuantifierRank (5.5s)
+✔ [2224/2278] Built Lindstrom.EFGame (5.3s)
+✔ [2226/2278] Built Lindstrom.TermDepth (5.4s)
+✔ [2228/2278] Built Lindstrom.Encoding (5.8s)
+✔ [2230/2278] Built Lindstrom.FiniteModelsEF (5.2s)
+✔ [2232/2278] Built Lindstrom.InternalModels (5.5s)
+✔ [2234/2278] Built Lindstrom.EFRankBound (5.2s)
+✔ [2236/2278] Built Lindstrom.FiniteModels (5.4s)
+✔ [2238/2278] Built Lindstrom.Main (5.1s)
+✔ [2240/2278] Built Lindstrom.Relationalization (5.2s)
+✔ [2242/2278] Built Lindstrom.GraphTranslation (5.5s)
+✔ [2244/2278] Built Lindstrom.Constants (5.5s)
+✔ [2246/2278] Built Lindstrom.NativeFiniteModels (5.5s)
+✔ [2248/2278] Built Lindstrom.NativeLogic (5.3s)
+✔ [2250/2278] Built Lindstrom.NativeRankZero (5.5s)
+✔ [2252/2278] Built Lindstrom.NativeSupport (5.4s)
+✔ [2254/2278] Built Lindstrom.NativeProfiles (5.3s)
+✔ [2256/2278] Built Lindstrom.NativeRelativization (5.3s)
+✔ [2258/2278] Built Lindstrom.GeneratedStructure (5.4s)
+✔ [2260/2278] Built Lindstrom.GeneratedRank (5.3s)
+✔ [2262/2278] Built Lindstrom.NativeEncoding (5.5s)
+✔ [2264/2278] Built Lindstrom.NativeWitness (5.4s)
+✔ [2266/2278] Built Lindstrom.NativeMain (5.2s)
+✔ [2268/2278] Built Lindstrom.NativeFirstOrder (5.3s)
+✔ [2270/2278] Built Lindstrom.Characterization (5.2s)
+✔ [2272/2278] Built Lindstrom.ElementaryInvariance (7.6s)
+✔ [2274/2278] Built Lindstrom.CountableTheories (7.5s)
+✔ [2276/2278] Built Lindstrom (5.2s)
+Build completed successfully (2278 jobs).
+
+lake env lean Lindstrom/Audit.lean
+Exit code 0
+Audited declarations: 145
+Allowed axioms: propext, Classical.choice, Quot.sound
+The new raw audit output is byte-identical to verification/axioms.txt in the archive.
+All 52 extracted project files match the delivered source directory.

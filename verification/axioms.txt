@@ -1,0 +1,252 @@
+FirstOrder.Language.exists_elementarySubstructure_card_eq.{u, v, w, w'} (L : FirstOrder.Language) {M : Type w}
+  [L.Structure M] (s : Set M) (κ : Cardinal.{w'}) (h1 : Cardinal.aleph0 ≤ κ)
+  (h2 : Cardinal.lift.{w', w} (Cardinal.mk ↑s) ≤ Cardinal.lift.{w, w'} κ)
+  (h3 : Cardinal.lift.{w', max u v} L.card ≤ Cardinal.lift.{max u v, w'} κ)
+  (h4 : Cardinal.lift.{w, w'} κ ≤ Cardinal.lift.{w', w} (Cardinal.mk M)) :
+  ∃ S, s ⊆ ↑S ∧ Cardinal.lift.{w', w} (Cardinal.mk ↥S) = Cardinal.lift.{w, w'} κ
+FirstOrder.Language.Theory.isSatisfiable_iff_isFinitelySatisfiable.{u, v} {L : FirstOrder.Language} {T : L.Theory} :
+  T.IsSatisfiable ↔ T.IsFinitelySatisfiable
+def Lindstrom.AbstractLogic.LE_FO.{u, w, s} : AbstractLogic → Prop :=
+fun A => ∀ (R : Vocabulary) (φ : A.Sentence R), ∃ ψ, ∀ (W : World R), A.Holds φ W ↔ W.Carrier ⊨ ψ
+'Lindstrom.finiteOccurrence_of_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.profileFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.realize_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.sentence_of_profile_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.rank_counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.holds_of_support_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.countable_back_and_forth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.equiv_of_active_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.level_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.level_forth' depends on axioms: [propext, Quot.sound]
+'Lindstrom.level_back' depends on axioms: [propext, Quot.sound]
+'Lindstrom.Encoding.constraint_describes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Encoding.encoding_finitely_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Encoding.encoding_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Encoding.eval_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Encoding.active_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Encoding.active_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.fo_iso' depends on axioms: [propext, Quot.sound]
+'Lindstrom.fo_expansion' depends on axioms: [propext, Quot.sound]
+'Lindstrom.fo_bool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.fo_contains' depends on axioms: [Quot.sound]
+'Lindstrom.fo_relativization' depends on axioms: [propext, Quot.sound]
+'Lindstrom.fo_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.fo_finiteOccurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.fo_countableModelProperty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.lindstrom_of_countable_compactness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.lindstrom_first_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.profile_eq_iff_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.rank_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.lindstrom_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.GraphSymbol.sentence_decode' depends on axioms: [propext, Quot.sound]
+'Lindstrom.GraphSymbol.sentence_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.GraphSymbol.contains_on_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.GraphSymbol.lindstrom_on_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@lindstrom_first_theorem : ∀ {A : AbstractLogic},
+  A.IsoInvariant →
+    A.ExpansionInvariant →
+      Relativization A → A.BoolClosed → A.FO_LE → A.Compactness → A.CountableModelProperty → A.LE_FO
+@lindstrom_sentence : ∀ {A : AbstractLogic},
+  A.IsoInvariant →
+    A.ExpansionInvariant →
+      Relativization A →
+        A.BoolClosed →
+          A.FO_LE →
+            A.Compactness →
+              A.CountableModelProperty →
+                ∀ (R : Vocabulary) (φ : A.Sentence R),
+                  ∃ ψ,
+                    ∀ (M : Type u_2) [inst : Nonempty M] [inst_1 : (lang R).Structure M],
+                      A.Holds φ (World.pack R M) ↔ M ⊨ ψ
+'Lindstrom.ParameterLogic.fo_expands' depends on axioms: [propext, Quot.sound]
+'Lindstrom.ParameterLogic.fo_conjoins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.ParameterLogic.fo_contains' depends on axioms: [Quot.sound]
+'Lindstrom.ParameterLogic.fo_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.ParameterLogic.lindstrom_with_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.AbstractLogic.ExpansionInvariant.renaming' depends on axioms: [Quot.sound]
+@Native.lindstrom_sentence : ∀ {A : Native.Logic},
+  A.IsoInvariant →
+    A.ExpansionInvariant →
+      Native.Relativization A →
+        A.BoolClosed →
+          A.FO_LE →
+            A.Compactness →
+              A.CountableModelProperty →
+                ∀ (L : FirstOrder.Language) (φ : A.Sentence L),
+                  ∃ ψ,
+                    ∀ (M : Type u_3) [inst : Nonempty M] [inst_1 : L.Structure M],
+                      A.Holds φ (Native.Model.pack L M) ↔ M ⊨ ψ
+def Lindstrom.Native.Logic.LE_FO.{u, v, w, s} : Native.Logic → Prop :=
+fun A => ∀ (L : FirstOrder.Language) (φ : A.Sentence L), ∃ ψ, ∀ (M : Native.Model L), A.Holds φ M ↔ M.Carrier ⊨ ψ
+'Lindstrom.Native.finiteOccurrence_of_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.rank_counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.holds_of_support_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.repair_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.repair_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.repaired_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.eval_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.read_activate' depends on axioms: [propext, Quot.sound]
+'Lindstrom.Native.NativeWitness.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.graph_side_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.encoding_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.fo_contains' depends on axioms: [Quot.sound]
+'Lindstrom.Native.fo_iso' depends on axioms: [propext, Quot.sound]
+'Lindstrom.Native.fo_expansion' depends on axioms: [propext, Quot.sound]
+'Lindstrom.Native.fo_bool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.fo_relative' depends on axioms: [propext, Quot.sound]
+'Lindstrom.Native.fo_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.fo_finite_occurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.fo_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.lindstrom_of_countable_compactness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.lindstrom_first_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.lindstrom_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Native.lindstrom_iff_compactness : ∀ {A : Native.Logic},
+  A.IsoInvariant →
+    A.ExpansionInvariant →
+      Native.Relativization A → A.BoolClosed → A.FO_LE → (A.Compactness ∧ A.CountableModelProperty ↔ A.FO_LE ∧ A.LE_FO)
+@Native.lindstrom_iff_countable_compactness : ∀ {A : Native.Logic},
+  A.IsoInvariant →
+    A.ExpansionInvariant →
+      Native.Relativization A →
+        A.BoolClosed →
+          A.FO_LE → (Native.FiniteOccurrence A ∧ A.CountableCompactness ∧ A.CountableModelProperty ↔ A.FO_LE ∧ A.LE_FO)
+'Lindstrom.Native.Logic.AtMost.compactness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.Logic.AtMost.countableModelProperty' does not depend on any axioms
+'Lindstrom.Native.Logic.AtMost.finiteOccurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.Logic.LE_FO.elementarilyInvariant' depends on axioms: [propext, Quot.sound]
+'Lindstrom.Native.properties_of_le_fo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.lindstrom_iff_compactness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.lindstrom_iff_countable_compactness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.not_compact_or_not_countableModelProperty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.finite_fo_consequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.Logic.ElementarilyInvariant.le_fo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.Logic.le_fo_iff_elementarily_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Native.fo_countable_agreement : ∀ {L : FirstOrder.Language} (M : Native.Model L) (T : L.Theory),
+  Set.Countable T → ∃ N, Countable N.Carrier ∧ ∀ φ ∈ T, M.Carrier ⊨ φ ↔ N.Carrier ⊨ φ
+@Native.fo_theory_countable_model : ∀ {L : FirstOrder.Language} (T : L.Theory),
+  Set.Countable T → T.IsSatisfiable → ∃ M, Countable ↑M
+Native.fo_unrestricted_countable_theory_fails : ∃ L T,
+  T.IsSatisfiable ∧ ¬Set.Countable T ∧ ∀ (M : Type u_1) [inst : L.Structure M], M ⊨ T → ¬Countable M
+'Lindstrom.Native.small_elementary_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.fo_countable_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.Logic.AtMost.countableTheoryModelProperty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.Logic.CountableTheoryModelProperty.sentence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.Native.Logic.CountableTheoryModelProperty.of_finitely_satisfiable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.Native.fo_countable_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.fo_theory_countable_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.fo_finitely_satisfiable_countable_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.countable_theory_of_le_fo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.lindstrom_countable_theory_iff_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.lindstrom_countable_theory_of_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.distinct_names_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.not_countable_of_distinct_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.fo_unrestricted_countable_theory_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EF.finite_structure_sentence : ∀ {L : FirstOrder.Language} {M : Type u_1} [inst : L.Structure M] [Finite (Symbol L)]
+  [L.IsRelational] [inst_3 : Fintype M],
+  ∃ φ, quantifierRank φ ≤ Fintype.card M + 1 ∧ ∀ (N : Type u_2) [inst_4 : L.Structure N], N ⊨ φ ↔ Nonempty (L.Equiv M N)
+EF.empty_structure_sentence_exact_rank : ∀ (m : ℕ),
+  ∃ φ,
+    quantifierRank φ = m + 1 ∧
+      ∀ (N : Type) [inst : FirstOrder.Language.empty.Structure N],
+        N ⊨ φ ↔ Nonempty (FirstOrder.Language.empty.Equiv (Fin m) N)
+'Lindstrom.EF.partialIso_iff_atomic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.EF.spoils_iff_not_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.EF.wins_iff_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.EF.nonempty_responsePlan_iff' depends on axioms: [Classical.choice]
+'Lindstrom.EF.wins_weaken' does not depend on any axioms
+'Lindstrom.EF.wins_iff_rank_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.EF.cover_left' depends on axioms: [propext, Quot.sound]
+'Lindstrom.EF.onto_of_wins_one' depends on axioms: [propext]
+'Lindstrom.EF.equiv_of_wins_card_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.EF.wins_iff_sentence_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.EF.finite_structure_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.EF.empty_wins_of_card_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.EF.fin_agree_at_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.EF.empty_structure_sentence_rank_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.EF.empty_structure_sentence_exact_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GraphSymbol.native_finite_structure_sentence : ∀ {L : FirstOrder.Language} {M : Type u_1} [Nonempty M]
+  [inst : L.Structure M] [Finite L.Symbols] [inst_2 : Fintype M],
+  ∃ ψ,
+    quantifierRank ψ ≤ Fintype.card M + 1 ∧
+      ∀ (N : Type u_2) [Nonempty N] [inst_4 : L.Structure N], N ⊨ ψ ↔ Nonempty (L.Equiv M N)
+NativeRankZero.infinitely_many_rankZeroTypes : (Set.range NativeRankZero.rankZeroType).Infinite
+'Lindstrom.GraphSymbol.finite_graph_symbols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.GraphSymbol.decode_rank' depends on axioms: [propext]
+'Lindstrom.GraphSymbol.equivToGraph' depends on axioms: [propext, Quot.sound]
+'Lindstrom.GraphSymbol.equivFromGraph' depends on axioms: [propext, Quot.sound]
+'Lindstrom.GraphSymbol.nonempty_equiv_graph_iff' depends on axioms: [propext, Quot.sound]
+'Lindstrom.GraphSymbol.graph_wins_iff_decoded_rank_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.GraphSymbol.native_finite_structure_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.GraphSymbol.graph_wins_zero' depends on axioms: [propext]
+'Lindstrom.NativeRankZero.finite_vocabulary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.NativeRankZero.realize_iterateBase' depends on axioms: [propext, Quot.sound]
+'Lindstrom.NativeRankZero.realize_stabilization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.NativeRankZero.rankZeroType_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.NativeRankZero.infinitely_many_rankZeroTypes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.NativeRankZero.same_graph_position_distinct_native_rank_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@NativeProfile.characteristic_bounds : ∀ {L : FirstOrder.Language} [inst : Finite L.Symbols] (d n : ℕ) {k : ℕ}
+  (q : NativeProfile.Profile L d n k),
+  quantifierRank (NativeProfile.characteristic d n q) ≤ n ∧ formulaTermDepth (NativeProfile.characteristic d n q) ≤ d
+@NativeProfile.profile_eq_iff_bounded_agreement : ∀ {L : FirstOrder.Language} [Finite L.Symbols] (d n : ℕ)
+  {M : Type u_1} {N : Type u_2} [inst : L.Structure M] [inst_1 : L.Structure N] {k : ℕ} (xs : Fin k → M)
+  (ys : Fin k → N),
+  NativeProfile.profile d n xs = NativeProfile.profile d n ys ↔
+    ∀ (φ : L.BoundedFormula Empty k),
+      quantifierRank φ ≤ n → formulaTermDepth φ ≤ d → (φ.Realize Empty.elim xs ↔ φ.Realize Empty.elim ys)
+@NativeProfile.finite_bounded_theories : ∀ {L : FirstOrder.Language} [Finite L.Symbols] (d n : ℕ),
+  (Set.range (NativeProfile.boundedTheory d n)).Finite
+'Lindstrom.AtomicBasis.profileFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.AtomicBasis.match_extension' does not depend on any axioms
+'Lindstrom.AtomicBasis.realize_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.AtomicBasis.rank_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.termDepth_func_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.finite_termsAtDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.depth_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.NativeProfile.atomFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.NativeProfile.profile_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.NativeProfile.realize_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.NativeProfile.characteristic_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.NativeProfile.profile_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.NativeProfile.profile_eq_iff_bounded_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.NativeProfile.elementarilyEquivalent_iff_all_profiles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.NativeProfile.profile_eq_iff_boundedTheory_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.NativeProfile.finite_bounded_theories' depends on axioms: [propext, Classical.choice, Quot.sound]
+@NativeProfile.generated_structure_sentence : ∀ {L : FirstOrder.Language} {M : Type u_1} [inst : L.Structure M]
+  [Finite L.Symbols] {d k : ℕ} {xs : Fin k → M},
+  NativeProfile.NamedBy d xs →
+    ∃ φ,
+      quantifierRank φ ≤ k + 1 ∧
+        formulaTermDepth φ ≤ d + 1 ∧ ∀ (N : Type u_2) [inst_2 : L.Structure N], N ⊨ φ ↔ Nonempty (L.Equiv M N)
+@NativeProfile.finite_generated_structure_sentence : ∀ {L : FirstOrder.Language} {M : Type u_1} [inst : L.Structure M]
+  [Finite L.Symbols] [Finite M] {k : ℕ} (xs : Fin k → M),
+  (FirstOrder.Language.Substructure.closure L).toFun (Set.range xs) = ⊤ →
+    ∃ φ, quantifierRank φ ≤ k + 1 ∧ ∀ (N : Type u_2) [inst_3 : L.Structure N], N ⊨ φ ↔ Nonempty (L.Equiv M N)
+NativeRankZero.chain_isomorphism_sentence_rank_one : ∀ (m : ℕ),
+  ∃ φ,
+    quantifierRank φ = 1 ∧
+      formulaTermDepth φ ≤ m + 2 ∧
+        ∀ (N : Type) [Nonempty N] [inst : NativeRankZero.vocabulary.Structure N],
+          N ⊨ φ ↔ Nonempty (NativeRankZero.vocabulary.Equiv (Fin (m + 1)) N)
+'Lindstrom.termDepth_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.NativeProfile.match_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.NativeProfile.exists_namedBy_of_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.NativeProfile.equiv_of_named_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.NativeProfile.generated_structure_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.NativeProfile.finite_generated_structure_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.isQF_of_rank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.realize_rank_zero_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.optionEmbedding' depends on axioms: [propext]
+'Lindstrom.positive_rank_of_isolating_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.NativeRankZero.termDepth_iterateBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.NativeRankZero.chain_namedBy_closed_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.NativeRankZero.chain_isomorphism_sentence_rank_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
