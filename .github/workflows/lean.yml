@@ -1,0 +1,20 @@
+name: Lean verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and fetch dependencies
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lake" exe cache get
+      - name: Build and audit
+        run: |
+          set -eo pipefail
+          lake build
+          lake env lean Lindstrom/Audit.lean | tee audit.log
+          python3 verification/check.py audit.log

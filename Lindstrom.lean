@@ -14,3 +14,16 @@ public import Lindstrom.GeneratorRankSharpness
 public import Lindstrom.FiniteCompare
 public import Lindstrom.CodedSecondTheorem
 public import Lindstrom.NativeSecondTheorem
+public import Lindstrom.PotentialIsoCharacterization
+public import Lindstrom.NativePotentialIso
+public import Lindstrom.ThreeVariableMain
+public import Lindstrom.ThreeVariableLowenheimSkolem
+public import Lindstrom.VariableFragmentInstance
+public import Lindstrom.PebbleInvariantFragment
+public import Lindstrom.OneVariable
+public import Lindstrom.BoundedArityLowenheimSkolem
+public import Lindstrom.MonadicMain
+public import Lindstrom.MonadicCharacterization
+public import Lindstrom.MonadicPebbles
+public import Lindstrom.MonadicModels
+public import Lindstrom.ExpressiveGap

@@ -471,3 +471,401 @@ FiniteComputation.halting_complement_reduces_to_finite_validity : (fun c => ¬(c
 'Lindstrom.Native.finiteValidity_re_of_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Lindstrom.Native.lindstrom_second_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Lindstrom.Native.lindstrom_second_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@lindstrom_iff_compactness_and_potentialIso : ∀ {B : AbstractLogic},
+  B.ExpansionInvariant →
+    Relativization B → B.BoolClosed → B.FO_LE → (B.Compactness ∧ B.PotentialIsoInvariant ↔ B.FO_LE ∧ B.LE_FO)
+'Lindstrom.PartialIsoSystem.finite_part_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.PartialIsoSystem.realize_bounded' depends on axioms: [propext, Quot.sound]
+'Lindstrom.World.potentiallyIsomorphic_iff_iso_of_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.World.potentiallyIsomorphic_iff_finite_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Encoding.active_potentiallyIsomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.holds_of_support_potentiallyIsomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.fo_potentialIsoInvariant' depends on axioms: [propext, Quot.sound]
+'Lindstrom.AbstractLogic.LE_FO.compactness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.lindstrom_of_countable_compactness_and_potentialIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.lindstrom_iff_compactness_and_potentialIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Native.lindstrom_iff_compactness_and_potentialIso : ∀ {B : Native.Logic},
+  B.ExpansionInvariant →
+    Native.Relativization B → B.BoolClosed → B.FO_LE → (B.Compactness ∧ B.PotentialIsoInvariant ↔ B.FO_LE ∧ B.LE_FO)
+'Lindstrom.Native.active_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.Model.PotentiallyIsomorphic.realize_sentence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.Native.Model.potentiallyIsomorphic_iff_iso_of_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.Native.Model.potentiallyIsomorphic_eraseOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.holds_of_support_potentiallyIsomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.Logic.LE_FO.potentialIsoInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Native.lindstrom_of_countable_compactness_and_potentialIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.Native.lindstrom_iff_compactness_and_potentialIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ThreeVariable.lindstrom_sentence : ∀ {R : Vocabulary} {A : AbstractLogic},
+  A.ExpansionInvariant →
+    Relativization A →
+      A.BoolClosed →
+        A.VariableLE 3 2 →
+          A.CompactnessUpToArity 2 →
+            A.PotentialIsoInvariantUpToArity 2 →
+              ArityBound R 2 →
+                ∀ (φ : A.Sentence R),
+                  ∃ ψ,
+                    ∀ (M : Type u_2) [inst : Nonempty M] [inst_1 : (lang R).Structure M],
+                      A.Holds φ (World.pack R M) ↔ M ⊨ ψ
+@ThreeVariable.lindstrom_iff_compactness_and_potentialIso : ∀ {B : AbstractLogic},
+  B.ExpansionInvariant →
+    Relativization B →
+      B.BoolClosed →
+        B.VariableLE 3 2 → (B.CompactnessUpToArity 2 ∧ B.PotentialIsoInvariantUpToArity 2 ↔ B.LE_FO_arity 2)
+'Lindstrom.VariableFormula.realize_compile' depends on axioms: [propext, Quot.sound]
+'Lindstrom.VariableFormula.realize_congr' depends on axioms: [propext, Quot.sound]
+'Lindstrom.VariableFormula.Sentence.realize_toFirstOrder' depends on axioms: [propext, Quot.sound]
+'Lindstrom.VariableFormula.realize_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.finiteSupport_of_compact_variableLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.fo_variableLE' depends on axioms: [propext, Quot.sound]
+'Lindstrom.RelationExpression.realize_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.RelationExpression.realize_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.PairEncoding.graph_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.PairEncoding.graph_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.PairEncoding.realize_preservation_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.PairEncoding.graph_partialIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.PairEncoding.potentiallyIsomorphic_of_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.ThreeVariable.Witness.symbol_clauses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.ThreeVariable.Witness.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.ThreeVariable.encoding_finitely_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.ThreeVariable.models_potentiallyIsomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.ThreeVariable.sentence_of_countable_compactness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.ThreeVariable.lindstrom_of_compactness_and_potentialIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.ThreeVariable.lindstrom_iff_compactness_and_potentialIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.ThreeVariable.lindstrom_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ThreeVariable.lindstrom_sentence_of_ls : ∀ {R : Vocabulary} {A : AbstractLogic},
+  A.IsoInvariant →
+    A.ExpansionInvariant →
+      Relativization A →
+        A.BoolClosed →
+          A.VariableLE 3 2 →
+            A.CompactnessUpToArity 2 →
+              A.CountableModelPropertyUpToArity 2 →
+                ArityBound R 2 →
+                  ∀ (φ : A.Sentence R),
+                    ∃ ψ,
+                      ∀ (M : Type u_2) [inst : Nonempty M] [inst_1 : (lang R).Structure M],
+                        A.Holds φ (World.pack R M) ↔ M ⊨ ψ
+@ThreeVariable.lindstrom_iff_compactness_and_ls : ∀ {B : AbstractLogic},
+  B.IsoInvariant →
+    B.ExpansionInvariant →
+      Relativization B →
+        B.BoolClosed →
+          B.VariableLE 3 2 → (B.CompactnessUpToArity 2 ∧ B.CountableModelPropertyUpToArity 2 ↔ B.LE_FO_arity 2)
+'Lindstrom.VariableFormula.realize_withRelations' does not depend on any axioms
+'Lindstrom.ThreeVariable.fixedClauses_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.ThreeVariable.activate_models_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.ThreeVariable.activate_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.ThreeVariable.activeSplit_describes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.ThreeVariable.active_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.ThreeVariable.active_potentiallyIsomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.ThreeVariable.activeSplit_not_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.ThreeVariable.sentence_of_countable_compactness_and_ls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.ThreeVariable.lindstrom_of_compactness_and_ls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.ThreeVariable.lindstrom_iff_compactness_and_ls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.ThreeVariable.lindstrom_sentence_of_ls' depends on axioms: [propext, Classical.choice, Quot.sound]
+@lindstrom_variable_iff_compactness_and_pebbles : ∀ {k : ℕ} {B : AbstractLogic},
+  3 ≤ k →
+    B.ExpansionInvariant →
+      Relativization B →
+        B.BoolClosed →
+          B.VariableLE k 2 → (B.CompactnessUpToArity 2 ∧ B.PebbleInvariantUpToArity k 2 ↔ B.LE_Variable k 2)
+@lindstrom_variable_sentence : ∀ {R : Vocabulary} {k : ℕ} {A : AbstractLogic},
+  3 ≤ k →
+    A.ExpansionInvariant →
+      Relativization A →
+        A.BoolClosed →
+          A.VariableLE k 2 →
+            A.CompactnessUpToArity 2 →
+              A.PebbleInvariantUpToArity k 2 →
+                ArityBound R 2 →
+                  ∀ (φ : A.Sentence R),
+                    ∃ p,
+                      ∀ (M : Type u_2) [inst : Nonempty M] [inst_1 : (lang R).Structure M],
+                        A.Holds φ (World.pack R M) ↔ M ⊨ p.toFirstOrder
+'Lindstrom.PebbleSystem.realize' does not depend on any axioms
+'Lindstrom.World.pebbleEquivalent_iff_finite_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.PebbleProfile.realize_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.PebbleProfile.pebbleAt_of_profile' depends on axioms: [propext, Quot.sound]
+'Lindstrom.PebbleProfile.finite_round_counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.PebbleUltraproduct.choose_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.PebbleUltraproduct.realize_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.PebbleUltraproduct.pebbleEquivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.RelationalSentenceSupport.sentence_on_reduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.fo_definable_by_pebbles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.AbstractLogic.pebbleInvariantUpToArity_iff_finite_system' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.lindstrom_variable_of_compactness_and_pebbles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.lindstrom_variable_iff_compactness_and_pebbles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.lindstrom_variable_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.variableLogic_relativization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.variableLogic_compactness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.variableLogic_pebbleInvariant' depends on axioms: [propext, Quot.sound]
+@lindstrom_sentence_iff_pebbleInvariant : ∀ {R : Vocabulary} {A : AbstractLogic} {k : ℕ},
+  3 ≤ k →
+    A.ExpansionInvariant →
+      Relativization A →
+        A.BoolClosed →
+          A.VariableLE k 2 →
+            A.CompactnessUpToArity 2 →
+              ArityBound R 2 →
+                ∀ (φ : A.Sentence R),
+                  A.PebbleInvariantSentence k φ ↔ ∃ p, ∀ (W : World R), A.Holds φ W ↔ W.Carrier ⊨ p.toFirstOrder
+@lindstrom_sentence_iff_finitePebbleInvariant : ∀ {R : Vocabulary} {A : AbstractLogic} {k : ℕ},
+  3 ≤ k →
+    A.ExpansionInvariant →
+      Relativization A →
+        A.BoolClosed →
+          A.VariableLE k 2 →
+            A.CompactnessUpToArity 2 →
+              ArityBound R 2 →
+                ∀ (φ : A.Sentence R),
+                  (∀ (V U : World R), Nonempty (FinitePebbleSystem k V U) → (A.Holds φ V ↔ A.Holds φ U)) ↔
+                    ∃ p,
+                      ∀ (M : Type u_2) [inst : Nonempty M] [inst_1 : (lang R).Structure M],
+                        A.Holds φ (World.pack R M) ↔ M ⊨ p.toFirstOrder
+'Lindstrom.VariableFormula.realize_inhabitedRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.World.PebbleEquivalent.reduct' does not depend on any axioms
+'Lindstrom.World.PebbleEquivalent.nonempty_domain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.World.PebbleEquivalent.relativize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.AbstractLogic.PebbleFragment.expansion' does not depend on any axioms
+'Lindstrom.AbstractLogic.PebbleFragment.bool' does not depend on any axioms
+'Lindstrom.AbstractLogic.PebbleFragment.relativization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.AbstractLogic.PebbleFragment.contains' depends on axioms: [propext, Quot.sound]
+'Lindstrom.AbstractLogic.PebbleFragment.compactness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.lindstrom_sentence_iff_pebbleInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.lindstrom_sentence_iff_finitePebbleInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Monadic.lindstrom_sentence : ∀ {R : Vocabulary} {A : AbstractLogic},
+  A.IsoInvariant →
+    A.ExpansionInvariant →
+      Relativization A →
+        A.BoolClosed →
+          A.VariableLE 2 1 →
+            Monadic.CompactCountableVocabularies A →
+              Monadic.CountableTheoryModels A →
+                ArityBound R 1 →
+                  Countable (RelSymbol R) →
+                    ∀ (φ : A.Sentence R),
+                      ∃ ψ,
+                        ∀ (M : Type u_2) [inst : Nonempty M] [inst_1 : (lang R).Structure M],
+                          A.Holds φ (World.pack R M) ↔ M ⊨ ψ
+@Monadic.lindstrom_iff_compactness_and_theory_ls : ∀ {B : AbstractLogic},
+  B.IsoInvariant →
+    B.ExpansionInvariant →
+      Relativization B →
+        B.BoolClosed →
+          B.VariableLE 2 1 →
+            (Monadic.CompactCountableVocabularies B ∧ Monadic.CountableTheoryModels B ↔ Monadic.FirstOrderUpperBound B)
+'Lindstrom.Monadic.match_tuple' depends on axioms: [propext, Quot.sound]
+'Lindstrom.Monadic.has_tuple_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.paired_enumerations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.Requirement.realize_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.Enumerations.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.equivOccupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.equivalent_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.sides_isomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.fo_countableTheoryModelPropertyOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.encoding_finitely_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.encoding_countable_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.sentence_of_countable_compactness_and_theory_ls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.Monadic.lindstrom_iff_compactness_and_theory_ls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.lindstrom_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Monadic.lindstrom_iff_compactness_and_potentialIso : ∀ {B : AbstractLogic},
+  B.ExpansionInvariant →
+    Relativization B →
+      B.BoolClosed →
+        B.VariableLE 2 1 → (B.CompactnessUpToArity 1 ∧ B.PotentialIsoInvariantUpToArity 1 ↔ B.LE_FO_arity 1)
+@Monadic.lindstrom_variable_iff_compactness_and_pebbles : ∀ {B : AbstractLogic} {k : ℕ},
+  2 ≤ k →
+    B.ExpansionInvariant →
+      Relativization B →
+        B.BoolClosed →
+          B.VariableLE k 1 → (B.CompactnessUpToArity 1 ∧ B.PebbleInvariantUpToArity k 1 ↔ B.LE_Variable k 1)
+'Lindstrom.FiniteColorMatching.unused_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.FiniteColorMatching.forth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.fiber_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.PartialIsoSystem.reverse' does not depend on any axioms
+'Lindstrom.PartialIsoSystem.cover_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.equivalent_fiber_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.potentiallyIsomorphic_iff_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.sides_potentiallyIsomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.encoding_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.lindstrom_of_compactness_and_potentialIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.lindstrom_iff_compactness_and_potentialIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.Monadic.lindstrom_variable_of_compactness_and_pebbles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.Monadic.lindstrom_variable_iff_compactness_and_pebbles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.Monadic.lindstrom_variable_iff_compactness_and_pebbles_of_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OneVariable.sentence_iff_onePebbleInvariant : ∀ {R : Vocabulary} {A : AbstractLogic},
+  A.ExpansionInvariant →
+    A.BoolClosed →
+      A.VariableLEOn (Copies R) 1 →
+        A.CompactnessOn (Copies R) →
+          ∀ (φ : A.Sentence R),
+            (∀ (V U : World R), World.PebbleEquivalent 1 V U → (A.Holds φ V ↔ A.Holds φ U)) ↔
+              ∃ p, ∀ (W : World R), A.Holds φ W ↔ W.Carrier ⊨ p.toFirstOrder
+@OneVariable.lindstrom_iff_compactness_and_pebbles : ∀ {m : ℕ} {B : AbstractLogic},
+  B.ExpansionInvariant →
+    B.BoolClosed → B.VariableLE 1 m → (B.CompactnessUpToArity m ∧ B.PebbleInvariantUpToArity 1 m ↔ B.LE_Variable 1 m)
+'Lindstrom.finiteSupportOn_of_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.OneVariable.pebbleEquivalent_iff_diagrams' depends on axioms: [propext, Quot.sound]
+'Lindstrom.OneVariable.pebbleEquivalent_of_one_round' depends on axioms: [propext, Quot.sound]
+'Lindstrom.OneVariable.realize_diagonalAgreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.OneVariable.finiteSupportOn_of_onePebbleInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.OneVariable.sentence_iff_onePebbleInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.OneVariable.lindstrom_of_compactness_and_pebbles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.OneVariable.lindstrom_iff_compactness_and_pebbles' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BoundedArity.lindstrom_iff_compactness_and_potentialIso : ∀ {m k : ℕ} {B : AbstractLogic},
+  2 ≤ m →
+    m < k →
+      B.ExpansionInvariant →
+        Relativization B →
+          B.BoolClosed →
+            B.VariableLE k m → (B.CompactnessUpToArity m ∧ B.PotentialIsoInvariantUpToArity m ↔ B.LE_FO_arity m)
+@BoundedArity.lindstrom_variable_iff_compactness_and_pebbles : ∀ {m k : ℕ} {B : AbstractLogic},
+  2 ≤ m →
+    m < k →
+      B.ExpansionInvariant →
+        Relativization B →
+          B.BoolClosed →
+            B.VariableLE k m → (B.CompactnessUpToArity m ∧ B.PebbleInvariantUpToArity k m ↔ B.LE_Variable k m)
+@BoundedArity.lindstrom_variable_sentence : ∀ {R : Vocabulary} {A : AbstractLogic} {m k : ℕ},
+  2 ≤ m →
+    m < k →
+      A.ExpansionInvariant →
+        Relativization A →
+          A.BoolClosed →
+            A.VariableLE k m →
+              A.CompactnessUpToArity m →
+                A.PebbleInvariantUpToArity k m →
+                  ArityBound R m →
+                    ∀ (φ : A.Sentence R),
+                      ∃ p,
+                        ∀ (M : Type u_2) [inst : Nonempty M] [inst_1 : (lang R).Structure M],
+                          A.Holds φ (World.pack R M) ↔ M ⊨ p.toFirstOrder
+'Lindstrom.PairEncoding.realize_tuplePullbackFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.PairEncoding.realize_memberEndpointsClause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.PairEncoding.realize_tuplePreservationClause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.PairEncoding.potentiallyIsomorphic_of_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.BoundedArity.witness_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.BoundedArity.witness_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.BoundedArity.encoding_finitely_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.BoundedArity.encoding_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.BoundedArity.models_potentiallyIsomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.BoundedArity.lindstrom_iff_compactness_and_potentialIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.BoundedArity.lindstrom_variable_iff_compactness_and_pebbles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.BoundedArity.lindstrom_variable_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BoundedArity.uncountable_sentence_of_not_fo : ∀ {R : Vocabulary} {A : AbstractLogic} {m k : ℕ},
+  A.IsoInvariant →
+    A.ExpansionInvariant →
+      Relativization A →
+        A.BoolClosed →
+          A.VariableLEOn (ThreeVariable.Aux R) k →
+            A.CountableCompactnessOn (ThreeVariable.Aux R) →
+              ArityBound R m →
+                m < k →
+                  3 ≤ k →
+                    ∀ (φ : A.Sentence R) {F : Finset (RelSymbol R)},
+                      Supports A φ F →
+                        (¬∃ ψ, ∀ (W : World R), A.Holds φ W ↔ W.Carrier ⊨ ψ) →
+                          ∃ θ,
+                            (∃ W, A.Holds θ W) ∧ ∀ (W : World (ThreeVariable.Aux R)), A.Holds θ W → ¬Countable W.Carrier
+@BoundedArity.lindstrom_iff_compactness_and_ls : ∀ {m k : ℕ} {B : AbstractLogic},
+  2 ≤ m →
+    m < k →
+      B.IsoInvariant →
+        B.ExpansionInvariant →
+          Relativization B →
+            B.BoolClosed →
+              B.VariableLE k m → (B.CompactnessUpToArity m ∧ B.CountableModelPropertyUpToArity m ↔ B.LE_FO_arity m)
+@BoundedArity.countableModelProperty_iff_potentialIsoInvariant : ∀ {m k : ℕ} {B : AbstractLogic},
+  2 ≤ m →
+    m < k →
+      B.IsoInvariant →
+        B.ExpansionInvariant →
+          Relativization B →
+            B.BoolClosed →
+              B.VariableLE k m →
+                B.CompactnessUpToArity m → (B.CountableModelPropertyUpToArity m ↔ B.PotentialIsoInvariantUpToArity m)
+@BoundedArity.lindstrom_sentence_of_ls : ∀ {R : Vocabulary} {A : AbstractLogic} {m k : ℕ},
+  2 ≤ m →
+    m < k →
+      A.IsoInvariant →
+        A.ExpansionInvariant →
+          Relativization A →
+            A.BoolClosed →
+              A.VariableLE k m →
+                A.CompactnessUpToArity m →
+                  A.CountableModelPropertyUpToArity m →
+                    ArityBound R m →
+                      ∀ (φ : A.Sentence R),
+                        ∃ ψ,
+                          ∀ (M : Type u_2) [inst : Nonempty M] [inst_1 : (lang R).Structure M],
+                            A.Holds φ (World.pack R M) ↔ M ⊨ ψ
+'Lindstrom.ThreeVariable.opposite_sides_not_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.BoundedArity.models_potentiallyIsomorphic_of_levels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.BoundedArity.fixedClauses_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.BoundedArity.activate_models_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.BoundedArity.activeSplit_describes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.BoundedArity.active_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.BoundedArity.active_potentiallyIsomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.BoundedArity.activeSplit_not_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.BoundedArity.uncountable_sentence_of_not_fo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.BoundedArity.sentence_of_countable_compactness_and_ls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.BoundedArity.lindstrom_iff_compactness_and_ls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.BoundedArity.countableModelProperty_iff_potentialIsoInvariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Lindstrom.BoundedArity.lindstrom_sentence_of_ls' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Monadic.pebbleEquivalent_iff_min_card : ∀ {R : Vocabulary} {V : World R} {U : World R} {k : ℕ},
+  ArityBound R 1 →
+    (World.PebbleEquivalent k V U ↔
+      (∀ (r : R 0), V.rel r Fin.elim0 ↔ U.rel r Fin.elim0) ∧
+        ∀ (t : Set (R 1)),
+          min (↑k) (ENat.card (Monadic.ProfileFiber V t)) = min (↑k) (ENat.card (Monadic.ProfileFiber U t)))
+@Monadic.potentiallyIsomorphic_iff_all_pebbles : ∀ {R : Vocabulary} {V U : World R},
+  ArityBound R 1 → (V.PotentiallyIsomorphic U ↔ ∀ (k : ℕ), World.PebbleEquivalent k V U)
+'Lindstrom.FinitePebbleSystem.cover_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.partialIso_of_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.truncatedCountsAgree_of_pebbleEquivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.pebbleEquivalent_iff_truncatedCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.truncatedCountsAgree_iff_min_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.pebbleEquivalent_iff_min_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.potentiallyIsomorphic_iff_all_pebbles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.small_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.finite_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.richness_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.Monadic.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindstrom.BoundedArity.strict_gap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

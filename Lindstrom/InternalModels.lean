@@ -1,6 +1,6 @@
 module
 public import Lindstrom.Encoding
-public import Lindstrom.GraphSystem
+public import Lindstrom.PotentialIsomorphism
 
 @[expose] public section
 open FirstOrder FirstOrder.Language
@@ -94,20 +94,17 @@ theorem activate_step {W : World (Aux R)} {F : Finset (RelSymbol R)}
     obtain ⟨q,a,hq,ha,inc,link⟩ := right b hb
     exact ⟨q,a,⟨k+1,hq⟩,ha,inc,link⟩
 
-theorem active_iso {W : World (Aux R)} [Countable W.Carrier] {F : Finset (RelSymbol R)}
+theorem active_potentiallyIsomorphic {W : World (Aux R)} {F : Finset (RelSymbol R)}
     (h₀ : Nonempty (domainOf W (.domain false))) (h₁ : Nonempty (domainOf W (.domain true)))
     (hi : ∃ p, marked W (.level none) p) (hs : StepAt W F none none) :
-    Nonempty (((sideWorld W false h₀).reduct (includeRel F)).Carrier ≃[lang (Subvocab F)]
-      ((sideWorld W true h₁).reduct (includeRel F)).Carrier) := by
+    ((sideWorld W false h₀).reduct (includeRel F)).PotentiallyIsomorphic
+      ((sideWorld W true h₁).reduct (includeRel F)) := by
   let V := (sideWorld W false h₀).reduct (includeRel F)
   let U := (sideWorld W true h₁).reduct (includeRel F)
   let P := {p : W.Carrier // marked W (.level none) p}
   have : Nonempty P := ⟨⟨hi.choose,hi.choose_spec⟩⟩
   let G (p : P) (a : V.Carrier) (b : U.Carrier) := linked W p a.val b.val
-  let _ : (lang (Subvocab F)).IsRelational := fun _ => inferInstanceAs (IsEmpty Empty)
-  let _ : Countable V.Carrier := inferInstanceAs (Countable (domainOf W (.domain false)))
-  let _ : Countable U.Carrier := inferInstanceAs (Countable (domainOf W (.domain true)))
-  apply equiv_of_active_graphs (L := lang (Subvocab F)) G
+  refine ⟨PartialIsoSystem.of_family (L := lang (Subvocab F)) G ?_ ?_ ?_⟩
   · intro p
     obtain ⟨he,hr⟩ := (hs _ p.property).1
     constructor
@@ -121,5 +118,17 @@ theorem active_iso {W : World (Aux R)} [Countable W.Carrier] {F : Finset (RelSym
   · intro p b
     obtain ⟨q,a,hq,ha,inc,link⟩ := (hs _ p.property).2.2 b.val b.property
     exact ⟨⟨q,hq⟩,fun _ _ => inc _ _,⟨a,ha⟩,link⟩
+
+theorem active_iso {W : World (Aux R)} [Countable W.Carrier] {F : Finset (RelSymbol R)}
+    (h₀ : Nonempty (domainOf W (.domain false))) (h₁ : Nonempty (domainOf W (.domain true)))
+    (hi : ∃ p, marked W (.level none) p) (hs : StepAt W F none none) :
+    Nonempty (((sideWorld W false h₀).reduct (includeRel F)).Carrier ≃[lang (Subvocab F)]
+      ((sideWorld W true h₁).reduct (includeRel F)).Carrier) := by
+  let V := (sideWorld W false h₀).reduct (includeRel F)
+  let U := (sideWorld W true h₁).reduct (includeRel F)
+  let : Countable V.Carrier := inferInstanceAs (Countable (domainOf W (.domain false)))
+  let : Countable U.Carrier := inferInstanceAs (Countable (domainOf W (.domain true)))
+  exact (World.potentiallyIsomorphic_iff_iso_of_countable (V := V) (U := U)).1
+    (active_potentiallyIsomorphic h₀ h₁ hi hs)
 
 end Lindstrom.Encoding

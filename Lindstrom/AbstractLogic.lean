@@ -52,11 +52,15 @@ def ExpansionInvariant := ∀ R S (f : ∀ n, R n → S n), (∀ n, Function.Inj
 
 def Satisfiable {R} (T : Set (A.Sentence R)) := ∃ W, ∀ φ ∈ T, A.Holds φ W
 
-def Compactness := ∀ R (T : Set (A.Sentence R)),
+def CompactnessOn (R : Vocabulary.{u}) := ∀ (T : Set (A.Sentence R)),
   (∀ F : Finset (A.Sentence R), ↑F ⊆ T → A.Satisfiable (R := R) (↑F)) → A.Satisfiable T
 
-def CountableCompactness := ∀ R (T : Set (A.Sentence R)), T.Countable →
+def Compactness := ∀ R, A.CompactnessOn R
+
+def CountableCompactnessOn (R : Vocabulary.{u}) := ∀ (T : Set (A.Sentence R)), T.Countable →
   (∀ F : Finset (A.Sentence R), ↑F ⊆ T → A.Satisfiable (R := R) (↑F)) → A.Satisfiable T
+
+def CountableCompactness := ∀ R, A.CountableCompactnessOn R
 
 def CountableModelProperty := ∀ R (φ : A.Sentence R), (∃ W, A.Holds φ W) →
   ∃ W, Countable W.Carrier ∧ A.Holds φ W
@@ -85,14 +89,26 @@ private theorem satisfiable_range {A : AbstractLogic} {R} {I : Type*}
   exact hW _ (Finset.mem_image_of_mem _ (Finset.mem_univ i))
 
 /-- Indexed families allow repeated sentences. -/
+theorem CompactnessOn.family {A : AbstractLogic} {R} (h : A.CompactnessOn R) {I : Type*}
+    (f : I → A.Sentence R) (sat : ∀ F : Finset I, ∃ W, ∀ i ∈ F, A.Holds (f i) W) :
+    ∃ W, ∀ i, A.Holds (f i) W := satisfiable_range f (h _) sat
+
 theorem Compactness.family {A : AbstractLogic} (h : A.Compactness) {R} {I : Type*}
     (f : I → A.Sentence R) (sat : ∀ F : Finset I, ∃ W, ∀ i ∈ F, A.Holds (f i) W) :
-    ∃ W, ∀ i, A.Holds (f i) W := satisfiable_range f (h R _) sat
+    ∃ W, ∀ i, A.Holds (f i) W := (h R).family f sat
+
+theorem CountableCompactnessOn.family {A : AbstractLogic} {R} (h : A.CountableCompactnessOn R)
+    {I : Type*} [Countable I] (f : I → A.Sentence R)
+    (sat : ∀ F : Finset I, ∃ W, ∀ i ∈ F, A.Holds (f i) W) :
+    ∃ W, ∀ i, A.Holds (f i) W := satisfiable_range f (h _ (Set.countable_range f)) sat
+
+theorem CompactnessOn.countable {A : AbstractLogic} {R} (h : A.CompactnessOn R) :
+    A.CountableCompactnessOn R := fun T _ => h T
 
 theorem CountableCompactness.family {A : AbstractLogic} (h : A.CountableCompactness)
     {R} {I : Type*} [Countable I] (f : I → A.Sentence R)
     (sat : ∀ F : Finset I, ∃ W, ∀ i ∈ F, A.Holds (f i) W) :
-    ∃ W, ∀ i, A.Holds (f i) W := satisfiable_range f (h R _ (Set.countable_range f)) sat
+    ∃ W, ∀ i, A.Holds (f i) W := (h R).family f sat
 
 def Renaming := ∀ R S (e : ∀ n, R n ≃ S n) (φ : A.Sentence R),
   ∃ ψ : A.Sentence S, ∀ W, A.Holds ψ W ↔ A.Holds φ (W.reduct (fun n => e n))

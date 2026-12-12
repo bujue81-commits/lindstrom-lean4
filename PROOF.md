@@ -132,6 +132,134 @@ flowchart TD
   finite[全紧致性给出的有限 FO 后承] --> invariant[初等等价不变性判别]
 ```
 
+## 潜在同构刻画
+
+1. `PartialIsoSystem.finite_part` 把系统中的任意图限制到有限子图。扩张时先在原系统中找到含新匹配的图，再把这一对元素添加到当前有限图。
+2. `PartialIsoSystem.realize_bounded` 对 Mathlib 公式归纳。原子公式使用图的保等与保关系性质。量词步骤使用双向扩张。由此得到 FO 句子的潜在同构不变性。
+3. `Encoding.active_potentiallyIsomorphic` 从紧致性构造的活动层直接读出部分同构系统，载体可任意大。`holds_of_support_potentiallyIsomorphic` 将有限支撑之外的关系都解释为空，再利用语义支撑恢复原句真值，与编码中两侧真值不同矛盾。
+4. `AbstractLogic.LE_FO.compactness` 将有限可满足的抽象理论逐句翻译到 FO 并应用 Mathlib 紧致性。反向的潜在同构不变性由第 2 步传递。双向结果见 `lindstrom_iff_compactness_and_potentialIso`。
+5. 原生版在函数图与原关系上定义 `Native.Model.PotentiallyIsomorphic`。从支撑上的系统选出一对已匹配元素，并将系统限制到含这一对的图。支撑外的函数在两侧分别以这对元素为常值。保等性质因此同时保证新函数图得到保持。再使用 `Native.repairedSide_holds_iff` 恢复原句真值。双向结果见 `Native.lindstrom_iff_compactness_and_potentialIso`。
+
+### 从三变量片段出发
+
+1. `VariableFormula` 用 `Fin k` 固定变量名集合。量词可以重新绑定同一名称，`realize_compile` 证明编译到 Mathlib 的公式后保留满足关系。`finiteSupport_of_compact_variableLE` 表明逐符号比较两份解释只需与元数相同数量的变量，所以在至多二元词汇上，FO² 已足以抽取有限支撑。
+2. `RelationExpression.realize_formula` 验证用第三个变量表达二元关系的复合。部分映射通过二元成员关系连接到元素对代码，每个元素对代码还有两条二元端点关系。于是 `PairEncoding.graph_step` 和 `graph_partialIso` 可以从三变量句子解出扩张和保结构性质。
+3. `ThreeVariable.Witness` 将任意有限深度的匹配结构编码成模型。有限子理论只需其最大层号对应的深度，因此 `encoding_finitely_satisfiable` 可直接用有限秩反例。可数紧致性得到所有数字层，`models_potentiallyIsomorphic` 将这些层一起解为双向扩张系统。
+4. `ThreeVariable.lindstrom_of_compactness_and_potentialIso` 以潜在同构不变性消除两侧真值不同的可能。反向将理论翻译到 FO，并传回 FO 的紧致性及潜在同构不变性。正则性使用项目的扩张相容、布尔封闭和相对化接口。紧致性及潜在同构不变性只要求在至多二元词汇上成立。
+5. 句子级 LS 路线复用第 3 步的模型。`ThreeVariable.activate_models_fixed` 验证把编号层的并解释为活动谓词时，原有的固定条件仍成立。`activate_coverage` 将逐层扩张变成活动系统内的扩张。`activeSplit_describes` 将固定条件、活动系统和两侧的真值相反合成一个抽象句子。
+6. `ThreeVariable.activeSplit_not_countable` 将这个句子的任意可数模型解码成有限支撑 reduct 上的同构。有限支撑与同构不变性迫使两侧对原句有相同真值，给出矛盾。反向把抽象句子逐个翻译后使用 Mathlib FO 的可数模型性质。双向声明是 `ThreeVariable.lindstrom_iff_compactness_and_ls`。
+
+### FOᵏ 的石子不变性刻画
+
+1. `PebbleSystem.realize` 对公式归纳。遇到量词时，用更新相同名字的石子移动保持归纳假设。`World.pebbleEquivalent_iff_finite_system` 证明这与论文使用的限制封闭有限部分同构系统等价。若部分图少于 k 对匹配，为每对保留一个名字后，至少有一个名字可以移动。
+2. `PebbleProfile.realize_characteristic` 刻画原子类型以及移动每个石子后可实现的较低阶类型。在固定有限词汇中，这些特征公式只有有限多个候选类型。若没有 FOᵏ 等价句，`finite_round_counterexamples` 对每个轮数给出一对仍能匹配、却对目标句真值相反的结构。
+3. `PebbleUltraproduct.pebbleEquivalent` 将反例序列取沿自然数的超积。响应策略在每个坐标实现该坐标能满足的最强有限要求，故对每个固定轮数最终都正确。Łoś 定理将原子关系和目标一阶句的真值传入超积。两个超积潜在 k 石子同构，仍对目标句真值相反。
+4. `RelationalSentenceSupport.sentence_on_reduct` 将任意 Mathlib 关系句限制到实际出现的有限词汇。回到原词汇时，给遗漏符号统一赋空关系以传递不变性，将所得 FOᵏ 句按包含映射带回原词汇。这样得到适用于任意关系词汇的句子级保持定理 `fo_definable_by_pebbles`。
+5. 对 k ≥ 3，FOᵏ 包含 FO³。任意潜在同构能应对 k 个石子的移动，所以已验证的 FO³ 定理先给出一阶等价句，再由第 4 步将它化为 FOᵏ。反向用 Mathlib 紧致性与 `PebbleSystem.realize`。`VariableLogic k` 验证有限变量句法自身满足全部前提。
+
+### 逐句的石子保持推论
+
+`AbstractLogic.PebbleFragment` 在目标元数范围内收录石子不变的句子。布尔封闭直接传递，语言扩张由 `World.PebbleEquivalent.reduct` 处理。紧致性通过将有限子理论看作原逻辑中的句子族传递。FOᵏ 句子的保持性保证该片段包含 FOᵏ。
+
+对于一元相对化，`World.PebbleEquivalent.nonempty_domain_iff` 保证两侧标记论域同时为空或同时非空。非空时，`World.PebbleEquivalent.relativize` 把原系统限制到这两个子结构。空时，相对化句与一个只用一个名字的非空测试相合，因此两侧均为假。于是 `lindstrom_sentence_iff_pebbleInvariant` 可以将定理 2.11 用到上述片段，再把等价句对应回原逻辑。
+
+### 有界关系元数上的 FOᵏ
+
+1. `PairEncoding.tuplePullbackFormula` 从 `n` 个配对码和一个空闲变量名开始。它在空闲名字上量化一个端点，再用该配对码原有的名字量化下一个端点。`realize_tuplePullbackFormula` 对剩余坐标归纳，证明最终关系原子正好读取端点元组。
+2. `PairEncoding.commonMapFormula` 通过同一个空闲名字检查配对码是否属于同一映射。端点存在性由 `memberEndpointsClause` 保证，唯一性沿用三变量端点句。这样 `realize_tuplePreservationClause` 把 `n + 1` 个变量足够的句子与关系保持条件对应起来。零元关系的保持条件比较双方的零元真值。
+3. `BoundedArity.witness_fixed` 在已有的有限深度见证上实现这些句子。它在支持中的每个符号上调用 `witness_preserves`，后者把配对码解出的端点送回原结构。扩张、覆盖与初始层的句子只需要三个变量，可沿名称嵌入搬入 FOᵏ。
+4. `BoundedArity.encoding_finitely_satisfiable` 按给定有限子理论的最大层深度选择反例。可数紧致性给出全模型后，`models_potentiallyIsomorphic` 从关系保持与等式保持解出部分同构，并复用 `potentiallyIsomorphic_of_graphs` 组合双向扩张。全紧致性在此前抽取原句有限支撑。
+5. 若抽象逻辑在潜在同构下不变，解出的系统足以推出一阶可定义性。若它在 `k` 石子下不变，`fo_definable_by_pebbles` 进一步给出 `VariableFormula.Sentence R k`。两个双向刻画的反向都复用 Mathlib 紧致性和相应不变性定理。`BoundedArity.lindstrom_variable_sentence` 将结论直接写在 Mathlib 的任意非空模型上。
+
+```mermaid
+flowchart TD
+  realize_tuplePullbackFormula --> realize_tuplePreservationClause
+  realize_memberEndpointsClause --> witness_fixed
+  realize_tuplePreservationClause --> witness_fixed
+  realize_tuplePreservationClause --> models_potentiallyIsomorphic
+  witness_fixed --> encoding_finitely_satisfiable
+  encoding_finitely_satisfiable --> encoding_model
+  potentiallyIsomorphic_of_graphs --> models_potentiallyIsomorphic
+  encoding_model --> sentence_of_countable_compactness
+  models_potentiallyIsomorphic --> sentence_of_countable_compactness
+  sentence_of_countable_compactness --> boundedFO[有界元数的 FO 刻画]
+  boundedFO --> boundedPebbles[有界元数的 FOᵏ 刻画]
+  fo_definable_by_pebbles --> boundedPebbles
+```
+
+### 有界关系元数上的句子级 Löwenheim–Skolem
+
+1. `BoundedArity.active_model` 调用可数紧致性取得全部编号层。将保留的活动谓词解释为各编号层的并。`BoundedArity.fixedClauses_unchanged` 证明固定编码句经变量改名后也只使用解释未变的符号，包括全部高元关系保持句。`activate_models_fixed` 因而把这些句子传给活动模型。
+2. 原编号层的双向覆盖推出活动谓词非空且在两个方向上都可扩张。`BoundedArity.activeSplit_describes` 将这一条件、固定编码条件与两侧对原句真值相反的要求合并为单条抽象句子。
+3. `BoundedArity.active_potentiallyIsomorphic` 将每层都取为同一个活动谓词，用通用层解码定理得到支持 reduct 的潜在同构。若整个模型可数，两侧子域也可数，双向扩张系统给出真正的 Mathlib 同构。`ThreeVariable.opposite_sides_not_countable` 由有限语义支撑和同构不变性推出矛盾。
+4. `BoundedArity.uncountable_sentence_of_not_fo` 汇总上述步骤，从原句不可一阶定义得到一条可满足且所有模型都不可数的辅助句子。句子级 LS 直接否定这种情形。全紧致性先抽取有限支撑，反向则把 Mathlib 紧致性与句子级 LS 沿等价句传回来。
+
+```mermaid
+flowchart TD
+  encoding_model --> active_model
+  fixedClauses_unchanged --> active_model
+  models_potentiallyIsomorphic_of_levels --> active_potentiallyIsomorphic
+  active_potentiallyIsomorphic --> activeSplit_not_countable
+  opposite_sides_not_countable --> activeSplit_not_countable
+  active_model --> uncountable_sentence_of_not_fo
+  activeSplit_describes --> uncountable_sentence_of_not_fo
+  activeSplit_not_countable --> uncountable_sentence_of_not_fo
+  uncountable_sentence_of_not_fo --> boundedLS[句子级 LS 刻画]
+```
+
+### 任意关系词汇上的 FO¹
+
+1. `OneVariable.pebbleEquivalent_iff_diagrams` 证明两结构一石子等价恰好在它们实现相同的单元素原子图时成立。一轮移动替换当前赋值的唯一值，因此 `OneVariable.pebbleEquivalent_of_one_round` 将一轮等价提升到完整双向扩张系统。
+2. 对每个关系符号 R，只需比较两份解释在全相等参数元组上的取值。`OneVariable.diagonalAgreement` 用一个变量表达这个比较，零元关系的情形比较空元组的真值。所有对角比较同时成立时，双副本 reduct 有相同的单元素原子图。
+3. `finiteSupportOn_of_agreement` 对指定的可比较元组复用有限出现性的紧致性证明。应用到对角元组后，`OneVariable.finiteSupportOn_of_onePebbleInvariant` 得到有限支撑。取到支撑 reduct，并把遗漏的关系解释为空，可保持抽象句子的真值。
+4. 在支撑词汇中，一轮的一石子型只有有限多个。`PebbleProfile.sentence_of_profile_invariant` 生成一个 FO¹ 句子，`OneVariable.sentence_iff_onePebbleInvariant` 将它沿词汇嵌入翻译回原语言。反向由石子系统保持 FO¹ 真值直接得到。
+
+```mermaid
+flowchart TD
+  realize_diagonalAgreement --> finiteSupportOn_of_onePebbleInvariant
+  finiteSupportOn_of_agreement --> finiteSupportOn_of_onePebbleInvariant
+  finiteSupportOn_of_onePebbleInvariant --> sentence_iff_onePebbleInvariant
+  pebbleEquivalent_of_one_round --> sentence_iff_onePebbleInvariant
+  sentence_of_profile_invariant --> sentence_iff_onePebbleInvariant
+  sentence_iff_onePebbleInvariant --> monadicPositive[至多一元词汇上的 FOᵏ 刻画 k ≥ 1]
+```
+
+### 一元词汇上的 FO²
+
+1. 从 FO² 和全紧致性抽出有限语义支撑。给定任意深度的反例，`Monadic.has_tuple_iff` 将有限秩等价转换为每个支撑一元类型的截断计数相等。`paired_enumerations` 在两侧选出等长的初始枚举。枚举长度低于深度界时，它覆盖该侧的整个类型。
+2. `Monadic.Requirement.realize_sentence` 用两变量句子表达标记的类型、唯一性、分离、覆盖和两侧同步。`Monadic.Enumerations.realizes` 验证初始枚举满足给定深度内的所有标记条件，`encoding_finitely_satisfiable` 由此得到原理论的有限可满足性。额外的零元协议句保证两侧每个受支撑的零元关系真值相同。
+3. 可数紧致性和理论级 LS 给出整个可数编码理论的可数模型。若某个类型的某一编号未占用，`Monadic.equivOccupied` 把该侧类型纤维与已占用编号建立双射，同步条件保证两侧使用同一编号集合。若所有编号均占用，两侧纤维都是可数无限。`Monadic.sides_isomorphic` 合并这些双射，得到支撑 reduct 的 Mathlib 同构，与两侧对原句真值相反矛盾。
+4. `Monadic.lindstrom_iff_compactness_and_theory_ls` 的反向复用 Mathlib 紧致性和已验证的 FO 可数理论模型定理。模型性质的输入是可数词汇中的可数理论，正向主定理覆盖指定载体 universe 内的所有非空结构。
+
+### 一元潜在同构和石子不变性
+
+1. `Monadic.encoding_theory` 复用两变量标记理论和有限可满足性证明。全紧致性提供原句的有限语义支撑，可数紧致性随后用于标记理论。
+2. `Monadic.finite_fiber_of_missing` 证明若某编号缺失，每个实现都对应一个更早的编号。`Monadic.fiber_cases` 由两侧标记同步得到每个类型的有限等势或两侧均无限。这个结论适用于紧致性取得的任意编码模型。
+3. `FiniteColorMatching.forth` 与 `back` 证明保持一元类型的有限部分双射可以从任意一侧扩张。目标纤维无限时总有未匹配点，目标纤维有限时则用相等的有限基数。配合零元协议，`Monadic.sides_potentiallyIsomorphic` 在支撑 reduct 上构造双向扩张系统。`Monadic.lindstrom_of_compactness_and_potentialIso` 以此推翻两侧对原句真值相反的编码。
+4. `Monadic.potentiallyIsomorphic_iff_fibers` 独立给出上述结构判准的逆向。若一侧某类型的实现集有限，有限次扩张可以将其全部覆盖；另一侧任意该类型的点都能继续匹配，因此先前的有限映射已覆盖另一侧的所有实现。
+5. 对 k ≥ 2，FOᵏ 包含编码所需的 FO²，潜在同构又蕴含 k 石子等价。`Monadic.lindstrom_variable_of_compactness_and_pebbles` 先得完整 FO 等价句，再用 `fo_definable_by_pebbles` 取得真正的 `VariableFormula.Sentence R k`。
+6. `Monadic.lindstrom_variable_iff_compactness_and_pebbles_of_pos` 对 k = 1 调用上述对角支撑证明，对 k ≥ 2 调用一元潜在同构路线。
+
+```mermaid
+flowchart TD
+  finiteSupport_of_compact_variableLE --> monadicFO[紧致性与潜在同构刻画 FO]
+  encoding_theory --> monadicFO
+  fiber_cases --> sides_potentiallyIsomorphic
+  FiniteColorMatching --> potentiallyIsomorphic_of_fibers
+  potentiallyIsomorphic_of_fibers --> sides_potentiallyIsomorphic
+  potentiallyIsomorphic_of_fibers --> potentiallyIsomorphic_iff_fibers
+  cover_finset --> potentiallyIsomorphic_iff_fibers
+  sides_potentiallyIsomorphic --> monadicFO
+  monadicFO --> monadicPebbles[紧致性与石子不变性刻画 FOᵏ]
+  fo_definable_by_pebbles --> monadicPebbles
+```
+
+### 一元词汇的有限石子计数判准
+
+1. `FinitePebbleSystem.cover_finset` 证明可用单个位置覆盖至多 `k` 个元素。对同一一元类型的 `n ≤ k` 个互异元素应用该引理，部分同构将其送到另一侧的 `n` 个同类型互异元素。空位置已经保持所有零元关系。
+2. 反向使用所有至多 `k` 对的有限部分同构。添加某一类型的新元素时，若该类型在两侧的实现数相同且小于 `k`，有限部分双射会在目标侧留下空位。若两侧该类型都至少出现 `k` 次，已有位置的配对数少于 `k`，目标侧也有未配对的同类型元素。交换两侧便得到另一方向的扩张。
+3. `truncatedCountsAgree_iff_min_card` 把每个有限大小的嵌入判据化为截断后的扩展自然数基数相等。`potentiallyIsomorphic_iff_all_pebbles` 取所有有限 `k` 得到每个类型两侧有限等势或两侧均无限，然后调用已有的潜在同构判准。
+
 ## 可数理论与词汇的基数
 
 对指定的可数 FO 句子族，取每个句子的有限语义支撑并求并集。由 `Set.countable_iUnion`，这个符号集可数。原词汇的其他符号按种类与元数映到备用符号。这样得到可数词汇的结构和逐句翻译。调用 Mathlib 的向下 Löwenheim–Skolem 后，将所得可数模型沿原语言到压缩词汇的映射取 reduct。逐句真值等价来自原模型上的语义支撑、压缩词汇中的初等等价和 reduct 翻译。该构造统一了句子级 FO 实例与 `fo_countable_agreement`。后者保留指定句子族的真假。
@@ -191,3 +319,21 @@ flowchart TD
 比较器先测试全部有界原子。发现真值不同时返回原子或其否定，使返回公式左真右假。若原子一致，则按剩余量词秩递归搜索。对某个左侧选点，若每个右侧应答都被递归区分，取这些区分公式的合取，再加一个存在量词。这个句子在左侧由该选点实现，在右侧没有见证。当失败的选点发生在右侧时，交换两侧使用同一构造，最后取否定以恢复左真右假的方向。空应答列表使用空合取，因而不需要单独假设两侧非空。
 
 若两侧所有选点都存在应答，则当前原子类型及两侧扩张类型集合相等，恰好给出后继阶类型相等。每次递归只增加一个量词，否定与合取保持两种上界中需要保持的部分。返回值中的证据经 Lean 擦除，运算只需列表、决策过程和句法构造。存在的输出公式满足真实的 Mathlib 满足关系。示例在两条短链上得到区分式 f(c)=f(f(c))，并在无符号词汇下验证两元结构和三元结构需要秩三才被比较器区分。
+
+## Finite representatives and exact size
+
+For positive k, enumerate up to k distinct elements in each unary profile fiber. Take the range of the resulting dependent sum and restrict the original relations. A shorter enumeration exhausts its fiber, so every threshold up to k is preserved in either direction. The sum of lengths is bounded by k times the size of the powerset of the unary vocabulary. For zero variables a singleton carrying the old nullary truths suffices.
+
+For each profile, existentially close a diagram requiring k pairwise distinct witnesses with exactly that profile. Conjoin these closed formulas, reusing the same names. Every model admits an injection from the product of the names and the profiles, since distinct profiles have disjoint fibers. The product itself realizes the sentence by interpreting each unary predicate by membership. For k = 0 nonemptiness supplies the lower bound.
+
+```mermaid
+graph TD
+  paired_enumerations --> small_representative
+  pebbleEquivalent_iff_truncatedCounts --> small_representative
+  small_representative --> finite_model
+  realize_diagram --> richness_sentence --> sharp
+  lindstrom_iff_compactness_and_ls --> strict_gap_iff
+  lindstrom_iff_compactness_and_pebbles --> strict_gap_iff
+```
+
+Under compactness, the first characterization identifies FO containment with the countable model property. Negating the second identifies failure of k-variable containment with a separating pair. Their conjunction gives the gap criterion, including m = 2 and k = 3.

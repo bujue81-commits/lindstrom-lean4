@@ -29,6 +29,34 @@
 
 `Logic.le_fo_iff_elementarily_invariant` 给出另一个判别条件。在全紧致、对否定和合取封闭且包含 FO 的抽象逻辑中，一阶可定义性等价于对一阶初等等价不变。它与正向主定理使用同一个 `LE_FO`。
 
+## 潜在同构刻画
+
+在正则的一阶逻辑扩张中，全紧致性与潜在同构不变性共同刻画一阶表达力。若已给出有限语义支撑，正向只需可数紧致性。证明无需 Löwenheim–Skolem 性质。潜在同构由一个非空的双向扩张部分同构系统见证，系统可选为仅含有限部分同构。
+
+[纯关系版](Lindstrom/PotentialIsoCharacterization.lean)允许任意有限元数，包括零元。[原生版](Lindstrom/NativePotentialIso.lean)在函数图的关系化结构上判定潜在同构，并在原 Mathlib 语言中给出一阶句子，覆盖常元和函数。两个版本的语义等价都适用于指定载体 universe 内的所有非空模型。双向刻画使用相应 Mathlib 一阶实例的载体 universe。
+
+[三变量版](Lindstrom/ThreeVariableMain.lean)将出发点降为 FO³。它在至多二元的关系词汇上证明紧致性与潜在同构不变性恰好刻画一阶表达力，也覆盖零元关系。所有辅助词汇同样至多二元。所得句子属于原 Mathlib 语言。[论文定理 2.4](https://arxiv.org/pdf/0905.3668#page=6)
+
+[`ThreeVariable.lindstrom_iff_compactness_and_ls`](Lindstrom/ThreeVariableLowenheimSkolem.lean)证明全紧致性与**句子级** Löwenheim–Skolem 性质也给出双向刻画。证明将数字层合并成一个活动谓词，把两侧对原句真值相反以及系统的双向扩张条件写成一个可满足的抽象句子，再对它应用句子级 LS。所得一阶句子适用于指定载体 universe 内的所有非空模型。[论文定理 2.3](https://arxiv.org/pdf/0905.3668#page=6)
+
+[`lindstrom_variable_iff_compactness_and_pebbles`](Lindstrom/PebbleCharacterization.lean) 刻画 k ≥ 3 时 FOᵏ 的表达力。对至多二元的关系词汇，FOᵏ 的正则扩张恰好在满足紧致性与 k 石子潜在同构不变性时，具有 FOᵏ 的表达力。输出句只使用 k 个变量名，经编译成 Mathlib 一阶句子后仍对指定载体 universe 内的所有非空结构保真。[论文定理 2.11](https://arxiv.org/pdf/0905.3668#page=10)
+
+[`BoundedArity.lindstrom_variable_iff_compactness_and_pebbles`](Lindstrom/BoundedArity.lean) 将刻画推广到任意 `2 ≤ m < k` 的至多 `m` 元关系词汇，包括至多三元词汇上的 FO⁴。关系保持公式逐个绑定配对码的端点，在取出端点后回收原变量名，因此 `n` 元关系只需要 `n + 1` 个名字。[`BoundedArity.lindstrom_iff_compactness_and_potentialIso`](Lindstrom/BoundedArity.lean) 给出相同范围内紧致性与潜在同构不变性对完整 FO 表达力的刻画。正向适用于任意固定载体 universe，反向使用 Mathlib 紧致性的载体 universe `max u w`。[论文中的元数推广](https://arxiv.org/pdf/0905.3668#page=6)
+
+[`BoundedArity.lindstrom_iff_compactness_and_ls`](Lindstrom/BoundedArityLowenheimSkolem.lean) 在同一元数范围内，用紧致性与**句子级**可数模型性质刻画正则 FOᵏ 扩张何时能用完整 FO 表达。若抽象句子无法一阶定义，证明会把编码模型的各层合并到一个活动谓词，构造一条可满足且所有模型均不可数的抽象句子。在给定有限语义支撑时，正向只用辅助词汇上的可数紧致性。[`BoundedArity.lindstrom_sentence_of_ls`](Lindstrom/BoundedArityLowenheimSkolem.lean) 显式量化指定载体 universe 内的所有非空 Mathlib 结构。[论文定理 2.3 与元数推广](https://arxiv.org/pdf/0905.3668#page=6)
+
+[`lindstrom_sentence_iff_pebbleInvariant`](Lindstrom/PebbleInvariantFragment.lean) 给出逐句刻画。在同一词汇范围内，紧致正则扩张中的某个抽象句子恰好在自身具有 k 石子潜在同构不变性时，有 FOᵏ 等价句。证明验证了不变片段的全部闭包条件，相对化时显式处理空标记论域。[论文推论 2.12](https://arxiv.org/pdf/0905.3668#page=10)
+
+[`OneVariable.sentence_iff_onePebbleInvariant`](Lindstrom/OneVariable.lean) 给出任意纯关系词汇上的逐句刻画，允许同一词汇中的符号元数无统一上界。在扩张与 reduct 相容、布尔封闭，且双副本词汇满足紧致性并包含 FO¹ 的条件下，一条抽象句子具有 FO¹ 等价句，当且仅当它在一石子等价下不变。等价适用于指定载体 universe 内的所有非空结构。[`OneVariable.lindstrom_iff_compactness_and_pebbles`](Lindstrom/OneVariable.lean) 将它用于给定任意元数上界的整类词汇。
+
+[`Monadic.lindstrom_iff_compactness_and_theory_ls`](Lindstrom/MonadicMain.lean) 处理可数、至多一元的关系词汇，包含零元关系。正则 FO² 扩张在此范围内恰好在满足紧致性，且每个可满足的**可数理论**都有可数模型时，可以逐句用完整 FO 表达。证明用一元标记比较两侧各类型的实现次数，最终语义等价覆盖指定载体 universe 内的全部非空模型。[论文定理 2.6](https://arxiv.org/pdf/0905.3668#page=7)
+
+[`Monadic.lindstrom_iff_compactness_and_potentialIso`](Lindstrom/MonadicCharacterization.lean) 用紧致性与潜在同构不变性刻画正则 FO² 扩张的一阶表达力。[`Monadic.lindstrom_variable_iff_compactness_and_pebbles_of_pos`](Lindstrom/MonadicCharacterization.lean) 对每个 k ≥ 1 用紧致性与 k 石子不变性刻画 FOᵏ 表达力。两者允许符号 universe 内任意基数的至多一元关系词汇，包含零元关系，逐句等价覆盖指定载体 universe 中的所有非空结构。正向可选任意固定载体 universe，反向使用 Mathlib 紧致性的载体 universe `max u w`。[论文中的一元词汇版本](https://arxiv.org/pdf/0905.3668#page=6)
+
+[`Monadic.potentiallyIsomorphic_iff_fibers`](Lindstrom/MonadicFiberCriterion.lean) 给出潜在同构的精确判准。两侧须在零元关系上同真同假，并且每个一元类型在两侧的实现次数要么相同且有限，要么都无限。
+
+[`Monadic.pebbleEquivalent_iff_min_card`](Lindstrom/MonadicPebbles.lean) 给出有限石子的精确判准。两侧须在零元关系上真值一致，并且每个一元类型的实现数截断到 `k` 后相等。判准允许任意基数的一元词汇和载体，两载体也可位于不同 universe。对同一载体 universe 中的模型，所有有限 `k` 的判准同时成立恰好得到潜在同构。[论文中的一元类型计数](https://arxiv.org/pdf/0905.3668#page=7)
+
 ## 可数理论的 Löwenheim–Skolem 性质
 
 `Lindstrom.Native.fo_countable_agreement` 给定一个模型与一个可数句子族，构造可数模型并保持指定句子的两种真值。词汇可以不可数。对可数 FO 理论，`fo_theory_countable_model` 接受 Mathlib 的 `IsSatisfiable`，`fo_finitely_satisfiable_countable_model` 接受 `IsFinitelySatisfiable`，均返回可数的 Mathlib 捆绑模型。
@@ -110,3 +138,9 @@ import Lindstrom
 
 
 
+
+## 一元有限模型与表达能力差异
+
+`Monadic.small_representative` 对任意非空结构给出同一载体宇宙内的有限代表，保持所有 k 变量句子的真值。`Monadic.finite_model` 给出可满足句子的有限模型。纯关系语言元数至多为 1，一元符号数 r 有限，零元符号可以无限。精确最坏上界在 k = 0 时为 1，在 k > 0 时为 k · 2^r。`Monadic.sharp` 用带等号的单个句子达到上界，最优性声明中载体与语言符号处于同一宇宙。
+
+`BoundedArity.strict_gap_iff` 统一了 2 ≤ m < k 时的判据。在已有正则性、紧致性和包含 k 变量片段的假设下，逻辑可由 FO 表达且严格强于 k 变量片段，当且仅当它满足句子级可数模型性质，并能区分一对 k 卵石等价结构。此结果不涉及 FO³ 有效第二定理。
